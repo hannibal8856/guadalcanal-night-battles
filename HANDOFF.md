@@ -1,6 +1,6 @@
 # 瓜達康納爾海戰｜專案交接
 
-交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島與南達科他初稿完成，新增艦艇側影集。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
+交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島與南達科他初稿完成，新增艦艇側影集（照片描繪 2 艘＋1941 年美軍識別手冊 15 個艦級，名冊 33/41 艘已有側影）。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
 
 ## 成果入口
 
@@ -12,7 +12,7 @@
 - [華盛頓號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB56-1942.html) · [BB-56 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB56-1942.json) · [參戰艦艇 CSV](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Guadalcanal-roster.csv)
 - [霧島互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/Kirishima-1942.html) · [霧島 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Kirishima-1942.json)　1942 年 11 月配置，含四塔射界、兩夜彈種與第二夜損傷各說並列。
 - [南達科他號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB57-1942.html) · [BB-57 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB57-1942.json)　含電力故障成因、原文時間與主鐘對照、損傷各說、旗艦所知。
-- [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　依照片描繪的公尺比例側影，目前有華盛頓號與霧島，另可下載 SVG。
+- [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　公尺比例側影，分兩層：照片描繪（華盛頓號、霧島）與 1941 年美軍識別手冊（FM 30-58 日艦 9 級、FM 30-50 美艦 6 級），附名冊對照表，可下載 SVG。
 
 ## 已完成與限制
 
@@ -26,11 +26,13 @@
 - 南達科他：當晚 2 號塔僅 1 門可用（聖塔克魯茲損傷），主炮實射 115 發。電力故障是本艦 3 號塔向艉射擊震動使匯流排切換開關誤閉、配電盤異相並聯所致，艦後半部斷電約 3 分鐘。防空推定為 40 mm 四聯 4 座加 1.1 吋四聯 5 座（戰損報告兩者皆見），20 mm 數未定。命中數戰損報告至少 26（14 吋 1），Lundgren 26–27（14 吋 6），DANFS 42；裝甲區無貫穿。戰損報告、Lundgren、海軍情報局戰鬥紀要的時間比主鐘快 1 小時，頁面並列原文與換算主鐘。
 - 南達科他仍缺：試航速度、主機艙與軸系、舵數、戰術直徑、旗艦編制、Mk 37 與探照燈數、20 mm 與 .50 確數、分段發射數、外型側影。
 - 側影：華盛頓號在天空背景下自動分割；霧島背景為山景，山脊以下依放大網格人工判讀。照片非正橫拍攝，高度誤差約 ±15%；照片年代與 1942 年 11 月配置可能不同。原始照片為使用者提供的截圖，未放入儲存庫；描繪程式在 _source/work/profile，成果資料為 profiles.json。
+- 識別手冊層：FM 30-58（1941-12-29）與 FM 30-50（1941-10-11）為美國政府出版品，PDF 在 hyperwar。頁圖以 Poppler `pdftoppm -r 200 -gray` 輸出後由 profile/fm.cjs 自動描繪（fmtrace.cjs 直立頁、benson.cjs 橫向網紋頁），結果已寫入 profiles.json，平常重建不需頁圖。手冊圖是美方開戰前認知的外型：陽炎型併入朝潮型、班漢級併入格里德利級、比叡註記為練習艦；可作遊戲中瞭望員的識別圖，與照片層對照。手冊未列全長的美艦以常用全長換算（推定）。
+- 側影仍缺 8 艘：南達科他、亞特蘭大、朱諾、佛萊契爾、奧班農（1941 年手冊尚無）、庫欣、普雷斯頓（FM 30-50 馬漢級只有照片）、照月（秋月型）。下一步查 ONI 222-US 與 ONI 41-42（1942–43 年版；東卡羅來納大學有掃描）。NHHC 的南達科他照片只有 1942 年 7 月俯視空拍與 1943 年 8 月改裝後斜拍，不宜描正側影；NHHC 日艦照片零散且多為戰前。
 - 霧島仍缺：垂線間長、戰術直徑、鍋爐室與主機室數、軸系、主炮飛行時間、1942 年 11 月 25 mm 與 13.2 mm 確數、探照燈數與口徑、指揮所配置。研究時 Navypedia 回應錯誤，未採用其數字。
 
 ## 續作順序
 
-1. 華盛頓號、霧島、南達科他已完成；上列缺項待有一手資料時再補。下一艘依序為愛宕，接續高雄等，沿用 bb.cjs／kirishima.cjs／sd.cjs 的結構與 level 標示。側影同步收集，南達科他尚缺照片。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
+1. 華盛頓號、霧島、南達科他已完成；上列缺項待有一手資料時再補。下一艘依序為愛宕，接續高雄等，沿用 bb.cjs／kirishima.cjs／sd.cjs 的結構與 level 標示。側影同步收集，缺項見上。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
 2. 使用者希望另做原創 Godot 遊戲，借鑑 SSI Great Naval Battles II 的崗位分工，核心是戰爭迷霧。尚未建立新遊戲專案，不要覆寫既有歷史網站或其他 Godot 遊戲。建議另開專案，使用 GDScript，按階段自動測試、實際啟動、記錄效能、提交並讓本人驗收。
 3. 建議第一個可玩情境為第二夜 23:54–00:03，以華盛頓號辨識不明回波為主。先做俯視圖與可暫停時鐘，保留失聯友艦、矛盾情報、延遲、錯判和照明暴露。玩家及 AI 都只能讀取己方觀測。戰後比對真實狀態。情境與架構仍是提案。
 4. 驗收時固定亂數種子，改變未觀測敵艦航向，確認新報告抵達前介面、提示和 AI 不洩漏真實狀態。遊戲以公尺、秒、真方位運算，切勿沿用網頁像素位置作物理資料。
