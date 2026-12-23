@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),C=['#69d9ff','#ff9584'],names='沃克 班漢 普雷斯頓 格溫 華盛頓 南達科他 愛宕 高雄 霧島 川內 浦波 敷波 綾波 長良 雷 五月雨 白雪 初雪 朝雲 照月'.split(' ')
+const $=s=>document.querySelector(s),C=['#69d9ff','#ff9584'],names='沃克 班漢 普雷斯頓 格溫 華盛頓 南達科他 愛宕 高雄 霧島 川內 浦波 敷波 綾波 長良 電 五月雨 白雪 初雪 朝雲 照月'.split(' ')
 const groups=names.map((_,j)=>j<4?'美軍前衛第 '+(j+1)+' 艦':j===4?'李少將旗艦':j===5?'美軍後衛戰艦':j===6?'近藤中將旗艦':j<=8?'炮擊主隊':j<=12?'橋本搜索隊':j<=17?'木村警戒隊':'主隊護衛')
 let t=0,k=1,sel=4,scale=1,cx=500,cy=332.5,timer,last=1,notes={},drag
 const stop={0:82,2:80,12:90}

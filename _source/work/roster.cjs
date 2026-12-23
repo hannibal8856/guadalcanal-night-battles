@@ -34,8 +34,8 @@ for(let s of `華盛頓 BB-56 0 2
 白雪 Shirayuki 16 2
 初雪 Hatsuyuki 16 2
 曉 Akatsuki 17 1
-雷 Ikazuchi 17 12
-電 Inazuma 17 1
+雷 Ikazuchi 17 1
+電 Inazuma 17 12
 夕立 Yudachi 18 1
 春雨 Harusame 18 1
 村雨 Murasame 18 1
