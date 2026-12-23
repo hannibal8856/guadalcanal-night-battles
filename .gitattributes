@@ -1,0 +1,2 @@
+# 產生器的正規式假設 LF 換行；Windows 取出為 CRLF 會使 make2.cjs 的艦種替換失效
+_source/** text eol=lf

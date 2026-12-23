@@ -1,0 +1,533 @@
+{
+  "id": "IJN_Kirishima_194211",
+  "ship": "Kirishima",
+  "class": "Kongō",
+  "date": "1942-11-13 / 1942-11-14–15",
+  "scope": "第一、二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。時間依各來源原文，未換算時區。",
+  "config": "第二次改裝 1936-06-08 完工；1940-11-15 中壓渦輪改良完工；1942 年 5 月佐世保、7 月吳另有防空改裝，細節不明。",
+  "hull": {
+    "sources": [
+      5,
+      6,
+      7
+    ],
+    "level": "本艦",
+    "length_m": 222.65,
+    "waterline_m": 219.61,
+    "waterline_level": "同級（榛名）",
+    "beam_m": 31.02,
+    "beam_note": "含防雷突出部；水線寬 29.04 m 為同級",
+    "standard_t": 31980,
+    "trial_t": [
+      36668,
+      36897
+    ],
+    "full_load_t": 39141,
+    "draft_m": [
+      9.72,
+      10.29
+    ],
+    "complement": [
+      1303,
+      1318
+    ],
+    "between_perpendiculars_m": null,
+    "conflicts": [
+      "全長 222.05 m 為榛名（同級）",
+      "標準排水量同級表另列 32,156 長噸",
+      "編制同級表 1,437 人",
+      "試航排水量 36,668／36,897 t 兩說",
+      "吃水 9.72／10.29 m 兩說"
+    ]
+  },
+  "power": {
+    "sources": [
+      5,
+      6,
+      7
+    ],
+    "level": "本艦",
+    "boilers": 8,
+    "boiler_type": "艦本式口號重油專燒",
+    "turbine_sets": 4,
+    "shafts": 4,
+    "shp": 136000,
+    "design_kn": 29.8,
+    "trial": {
+      "date": "1936-04-27",
+      "shp": 136940,
+      "kn": 29.8
+    },
+    "class_listed_kn": 30.5,
+    "rpm": 300,
+    "range_nm": [
+      9850,
+      7000,
+      10000
+    ],
+    "range_speed_kn": 18,
+    "boiler_rooms": null,
+    "engine_rooms_min_inferred": 4,
+    "shaft_assignment": null,
+    "conflicts": [
+      "英文艦級頁列鍋爐 11 座，為榛名數字，不適用霧島",
+      "續航力 9,850／7,000／10,000 浬三說"
+    ],
+    "note": "Lundgren 提及右舷外側主機室與左右舷主機室，推定至少四個主機室；鍋爐室數與軸對應未查得。"
+  },
+  "maneuver": {
+    "sources": [
+      4,
+      7
+    ],
+    "level": "本艦",
+    "rudders": 2,
+    "rudders_enlarged": "1934–36",
+    "max_rudder_deg": 30,
+    "tactical_diameter_m": null,
+    "hard_over_s": null,
+    "turn_rate_deg_s": null
+  },
+  "main": {
+    "sources": [
+      1,
+      6,
+      8
+    ],
+    "level": "同級",
+    "gun": "四一式 36 cm/45",
+    "caliber_mm": 356,
+    "barrels_per_turret": 2,
+    "turrets": [
+      {
+        "id": "1",
+        "position": "前",
+        "axis_deg": 0,
+        "train": "±150°"
+      },
+      {
+        "id": "2",
+        "position": "前・背負",
+        "axis_deg": 0,
+        "train": "±150°"
+      },
+      {
+        "id": "3",
+        "position": "中部（Q 塔，煙囪後）",
+        "axis_deg": 180,
+        "train": "兩舷各自正橫前 60° 至正後方；俯角約 10° 以下不能直射正後",
+        "layout_level": "推定"
+      },
+      {
+        "id": "4",
+        "position": "後",
+        "axis_deg": 180,
+        "train": "±150°"
+      }
+    ],
+    "elevation_deg": [
+      -5,
+      43
+    ],
+    "rotation_deg_s": 3,
+    "elevation_deg_s": 5,
+    "loading_deg": [
+      -5,
+      20
+    ],
+    "nominal_rpm": 2,
+    "propellant_kg": 142.3,
+    "actual_safe_arcs": null,
+    "conflicts": [
+      "NavWeaps 通則列中部炮塔兩舷各 30°–150°；金剛級 Q 塔註腳另列至正後方，本檔採註腳"
+    ],
+    "shells": [
+      {
+        "type": "九一式徹甲彈",
+        "kg": 673.5,
+        "muzzle_m_s": [
+          770,
+          775
+        ]
+      },
+      {
+        "type": "三式燒霰彈",
+        "kg": 622,
+        "muzzle_m_s": 805,
+        "note": "對空／對地，非穿甲"
+      },
+      {
+        "type": "零式通常彈",
+        "kg": 625,
+        "muzzle_m_s": 805,
+        "max_range_m": 28025
+      }
+    ],
+    "ap": {
+      "projectile": "九一式徹甲彈",
+      "table_columns": [
+        "range_m",
+        "elevation_deg",
+        "impact_m_s",
+        "fall_deg"
+      ],
+      "table": [
+        [
+          5000,
+          2.6,
+          670,
+          3.5
+        ],
+        [
+          10000,
+          6.1,
+          576,
+          7.5
+        ],
+        [
+          15000,
+          9.9,
+          510,
+          12.4
+        ],
+        [
+          20000,
+          14.4,
+          459,
+          18.9
+        ],
+        [
+          25000,
+          20,
+          420,
+          27.5
+        ],
+        [
+          30000,
+          28.7,
+          414,
+          35.9
+        ]
+      ],
+      "max": {
+        "range_m": 35450,
+        "elevation_deg": 43
+      },
+      "flight_s": null
+    }
+  },
+  "ammunition_night": {
+    "sources": [
+      2,
+      3
+    ],
+    "level": "本艦",
+    "n1": "11-13：01:10 令備三式彈，01:42 改換一式徹甲彈。發射一式徹甲 27、三式 22、零式 8 發。",
+    "n2": "11-14／15：炮內預裝三式彈並用三包裝藥（正常四包），各炮揚彈處備 6–10 發。連續射擊換回徹甲彈估計需 3–5 分鐘。",
+    "fired_at_south_dakota": {
+      "total": 117,
+      "type3": 68,
+      "type0": 22,
+      "type1_ap": 27
+    },
+    "note": "命中南達科他者多為不穿甲的岸轟彈，僅一發徹甲彈在其三號炮座爆炸。"
+  },
+  "secondary": {
+    "sources": [
+      5,
+      6,
+      7,
+      9
+    ],
+    "level": "本艦",
+    "gun": "四一式 15.2 cm/50",
+    "casemates": 14,
+    "casemates_per_side": 7,
+    "removed": "最前一對於 1934–36 移除封板",
+    "count_nov1942_level": "推定",
+    "elevation_max_deg": 30,
+    "train_approx_deg": 70,
+    "rpm": [
+      5,
+      6
+    ],
+    "shell_kg": 45.36,
+    "muzzle_m_s": [
+      850,
+      855
+    ],
+    "max_range_m": 19500,
+    "actual_safe_arcs": null
+  },
+  "dual_purpose": {
+    "sources": [
+      5,
+      7,
+      10
+    ],
+    "level": "本艦",
+    "gun": "八九式 12.7 cm/40",
+    "twin_mounts": 4,
+    "shell_kg": 23.45,
+    "muzzle_m_s": [
+      700,
+      725
+    ],
+    "rpm": [
+      14,
+      8
+    ],
+    "elevation_deg": [
+      -7,
+      90
+    ],
+    "train_deg_s": [
+      6,
+      7
+    ]
+  },
+  "aa": {
+    "sources": [
+      2,
+      5,
+      7,
+      11
+    ],
+    "level": "本艦（1936 年數）",
+    "twin_25mm": 10,
+    "guns_25mm": 20,
+    "count_nov1942": null,
+    "mg_13mm": null,
+    "rpm_effective": [
+      110,
+      120
+    ],
+    "muzzle_m_s": 900,
+    "note": "1942-05-11 佐世保將 7、8 號機銃移至前煙囪附近；英文頁稱「增設」，數量變化未明。1942 年 7 月吳另有防空強化，細節不明。13.2 mm 機槍同級曾有 4–8 座雙聯，本艦 1942 年數量未查得。"
+  },
+  "torpedoes": {
+    "sources": [
+      6,
+      7
+    ],
+    "level": "本艦",
+    "tubes": 0,
+    "rounds": 0,
+    "range_m": null,
+    "note": "第二次改裝全數拆除，確認。"
+  },
+  "armor_mm": {
+    "sources": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "level": "同級",
+    "belt": 203,
+    "belt_lower": 76,
+    "deck": {
+      "class_listed": 102,
+      "alt": [
+        120,
+        80
+      ],
+      "lundgren_added_middle_deck_cnc": 63.5
+    },
+    "barbette": 343,
+    "turret": {
+      "face": 254,
+      "side": 254,
+      "roof": 152
+    },
+    "conning_tower": {
+      "side": 254,
+      "roof": 76
+    },
+    "casemate": 149,
+    "transverse_bulkhead": {
+      "diagonal": [
+        127,
+        203
+      ],
+      "ends": 229,
+      "level": "同級（兩次大戰間）"
+    },
+    "lundgren": "Lundgren 另述主帶為 75 VC，3、4 號炮塔旁加 124 VC；前部炮塔未加厚。",
+    "conflicts": [
+      "炮塔正面日文本艦頁作 250",
+      "甲板 102／120–80 兩說",
+      "主帶 203 KC 與 Lundgren 75＋124 VC 描述不同部位，未合併"
+    ]
+  },
+  "subdivision": {
+    "sources": [
+      4,
+      6,
+      8
+    ],
+    "level": "同級",
+    "bulges": true,
+    "bulge_fitted": "第一次改裝",
+    "exact_compartment_count": null,
+    "watertight_connections": null,
+    "named_compartments": [
+      "舵機室 89",
+      "液壓泵室 42（3 處）"
+    ]
+  },
+  "sensors": {
+    "sources": [
+      2,
+      5,
+      6,
+      7
+    ],
+    "level": "本艦",
+    "radar": null,
+    "radar_note": "原定裝二一號電探，出航時未裝；1942 年 8 月裝設之說有爭議。英文頁所列 21／13／22 號為榛名後期資料，不採用。",
+    "searchlights": null,
+    "searchlight_note": "第二夜約 6,000 m 照射南達科他。110 cm × 3 之說未能開啟原文，待核。",
+    "fire_control": "九四式一號射擊盤（1939–40 換裝）",
+    "rangefinder_m": 10,
+    "rangefinder_level": "同級（前桅頂）",
+    "directors": null
+  },
+  "aircraft": {
+    "sources": [
+      2,
+      5
+    ],
+    "level": "本艦",
+    "catapults": 1,
+    "aircraft": 3,
+    "types": "1942-07-14 起零式水偵 1、零式觀測機 2（日文頁作 6 月 25 日）",
+    "night_of_battle": null
+  },
+  "battle_n2": {
+    "sources": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "level": "本艦",
+    "hits": [
+      {
+        "by": "傳統／美國戰略轟炸調查（堀志）",
+        "in16": 9,
+        "in5": 40
+      },
+      {
+        "by": "李少將報告",
+        "in16": 8,
+        "in5": null
+      },
+      {
+        "by": "Lundgren 依林氏草圖經池田轉引",
+        "in16": 20,
+        "in5": 17
+      },
+      {
+        "by": "小林",
+        "in16": 20,
+        "in5": "10 餘"
+      }
+    ],
+    "hits_note": "Lundgren 認為其中 7 發先入水再命中，美方觀測記為未中；1992 年 Ballard 調查拍到 3 處彈痕。",
+    "rudder": [
+      "TROM：舵卡於右 10°",
+      "日文頁：面舵 10 度固定",
+      "Lundgren 損傷分析：右舵約右 10°，左舵向內約 80°；約 01:07 艦底近失彈所致，第 15 彈使舵機室進水",
+      "Lundgren 交戰註 37：右舵右 12°，左舵右 85°"
+    ],
+    "flooding": "右舷主機室漸進進水並右傾；後注水彈藥庫，傾斜加大後左舷主機室亦進水。自由液面造成負穩心高。舵機室 02:49 全淹（TROM）。",
+    "sinking": {
+      "times": [
+        "03:25 當地（TROM、英文頁）",
+        "03:23（Lundgren）",
+        "01:25 日本時間／03:25 當地（Lundgren 損傷分析）",
+        "01:23 日本時間（日文頁）"
+      ],
+      "capsize": [
+        "向左（TROM、Lundgren）",
+        "向右（英文頁）"
+      ],
+      "position": [
+        "09°05′S 159°42′E，薩沃島西北 7.5 浬（TROM）",
+        "薩沃島 265° 方向 11 浬（Lundgren、日文頁）"
+      ]
+    },
+    "casualties": {
+      "killed": [
+        212,
+        209
+      ],
+      "rescued": [
+        "1,098 人另艦長與副長（TROM）",
+        "軍官 61、士兵 1,031（Lundgren 交戰）",
+        "軍官 69、士兵 1,031（Lundgren 損傷分析）"
+      ]
+    },
+    "fire_on_south_dakota": "00:52 開火，00:54 暫停，約 01:00 再射（Lundgren 原時間標示）。瞭望報稱首輪命中艦橋，聲稱 10 發 14 吋命中。"
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "NavWeaps・36 cm/45 四一式",
+      "url": "https://www.navweaps.com/Weapons/WNJAP_14-45_t41.php"
+    },
+    {
+      "id": 2,
+      "title": "CombinedFleet・霧島 TROM",
+      "url": "https://www.combinedfleet.com/Kirishima.htm"
+    },
+    {
+      "id": 3,
+      "title": "Lundgren・第二夜戰艦交戰",
+      "url": "https://www.navweaps.com/index_lundgren/bbActionGuadalcanal.php"
+    },
+    {
+      "id": 4,
+      "title": "Lundgren・霧島損傷分析",
+      "url": "https://navweaps.com/index_lundgren/kirishimaDamageAnalysis.php"
+    },
+    {
+      "id": 5,
+      "title": "日文維基・霧島（戦艦）",
+      "url": "https://ja.wikipedia.org/wiki/%E9%9C%A7%E5%B3%B6_(%E6%88%A6%E8%89%A6)"
+    },
+    {
+      "id": 6,
+      "title": "日文維基・金剛型戦艦",
+      "url": "https://ja.wikipedia.org/wiki/%E9%87%91%E5%89%9B%E5%9E%8B%E6%88%A6%E8%89%A6"
+    },
+    {
+      "id": 7,
+      "title": "英文維基・Japanese battleship Kirishima",
+      "url": "https://en.wikipedia.org/wiki/Japanese_battleship_Kirishima"
+    },
+    {
+      "id": 8,
+      "title": "英文維基・Kongō-class battleship",
+      "url": "https://en.wikipedia.org/wiki/Kong%C5%8D-class_battleship"
+    },
+    {
+      "id": 9,
+      "title": "NavWeaps・15.2 cm/50 四一式",
+      "url": "https://www.navweaps.com/Weapons/WNJAP_6-50_t41.php"
+    },
+    {
+      "id": 10,
+      "title": "NavWeaps・12.7 cm/40 八九式",
+      "url": "https://www.navweaps.com/Weapons/WNJAP_5-40_t89.php"
+    },
+    {
+      "id": 11,
+      "title": "NavWeaps・25 mm 九六式",
+      "url": "https://navweaps.com/Weapons/WNJAP_25mm-60_mg.htm"
+    }
+  ]
+}

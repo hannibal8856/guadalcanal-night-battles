@@ -3,12 +3,13 @@
   "ship": "USS Washington",
   "class": "North Carolina",
   "date": "1942-11-14/15",
-  "scope": "第二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。",
+  "scope": "第二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。",
   "hull": {
     "sources": [
       1,
       2
     ],
+    "level": "本艦",
     "length_m": 222.1,
     "waterline_m": 217.8,
     "beam_m": 33,
@@ -33,7 +34,24 @@
     "machinery_rooms": 4,
     "boilers_per_room": 2,
     "turbines_per_room": 1,
-    "shaft_assignment": null
+    "level": "同級",
+    "shaft_assignment": {
+      "engine_room_1": "右外軸",
+      "engine_room_2": "左外軸",
+      "engine_room_3": "右內軸",
+      "engine_room_4": "左內軸",
+      "sources": [
+        17
+      ]
+    },
+    "inner_shafts_in_skegs": true,
+    "propeller_diameter_m": {
+      "outer": 4.67,
+      "inner": 5.067,
+      "conflict": "德文維基內外相反"
+    },
+    "propeller_blades_nov1942": null,
+    "propeller_note": "1942 年 2 月起數度更換螺旋槳，11 月葉數未定；本艦四具青銅槳各約 35,000 磅"
   },
   "maneuver": {
     "sources": [
@@ -48,7 +66,16 @@
     },
     "ship_trial_high_speed_diameter_m": null,
     "hard_over_s": null,
-    "turn_rate_deg_s": null
+    "turn_rate_deg_s": null,
+    "action_report": {
+      "level": "本艦",
+      "sources": [
+        8
+      ],
+      "battle_kn": 26,
+      "max_pitometer_kn": 26.6,
+      "note": "報告擬在 25–27 節時滿舵規避"
+    }
   },
   "main": {
     "sources": [
@@ -144,6 +171,16 @@
     "length_calibers": 38,
     "twin_mounts_per_side": 5,
     "train_each_side_approx_deg": 80,
+    "arcs_level": "同級",
+    "arcs": {
+      "bow_and_stern_mounts_deg": 150,
+      "broadside_mounts_deg": 80
+    },
+    "arcs_sources": [
+      4,
+      17
+    ],
+    "per_mount_limits": null,
     "actual_safe_arcs": null,
     "rotation_deg_s": 25,
     "elevation_deg_s": 15,
@@ -162,15 +199,27 @@
   "aa": {
     "sources": [
       1,
+      8,
       9,
       11,
       15,
-      16
+      16,
+      21
     ],
     "quad_28mm": 4,
     "single_20mm_provisional": 40,
     "confirmed_20mm_count": null,
-    "bofors_40mm": 0
+    "bofors_40mm": 0,
+    "mg_50cal": 0,
+    "level": "同級／推定",
+    "history_20mm": "Friedman（經英文維基轉引）：1942 年初 20 門、9 月 40 門、1943 年 4 月 64 門",
+    "history_50cal": "18 → 1942 年初 12 → 6 月 28 → 9 月全拆",
+    "doubt": "維基討論頁依航行紀念冊及 1942 年 8 月照片，認為 11 月前甲板 20 mm 可能尚未裝設，40 門或偏高",
+    "conflicts": [
+      "NavSource 一則說明稱 11 月艉部有 40 mm 四聯裝，疑為 1.1 吋炮誤認",
+      "德文維基稱 1942 年夏裝 40 mm，與 Friedman 不符，不採用"
+    ],
+    "action_report": "戰鬥報告提及 20 mm 環形照門與彈匣受損，未列門數；提及 1.1 吋 5、6 號座及 Mk 45 指揮儀 1、2、5"
   },
   "torpedoes": {
     "tubes": 0,
@@ -217,16 +266,126 @@
     "transverse_bulkhead_candidates": [
       279,
       282
+    ],
+    "transverse_bulkhead_by_source": [
+      {
+        "mm": 282,
+        "source": [
+          19,
+          20
+        ]
+      },
+      {
+        "mm": 279.4,
+        "note": "11 吋",
+        "source": [
+          18
+        ]
+      },
+      {
+        "mm": [
+          279,
+          282
+        ],
+        "note": "同頁兩值",
+        "source": [
+          2
+        ]
+      },
+      {
+        "mm": 278,
+        "note": "艉部舵機上方",
+        "source": [
+          19
+        ]
+      }
     ]
   },
   "subdivision": {
     "sources": [
       5,
-      14
+      14,
+      17,
+      20
     ],
+    "level": "同級",
     "side_protection_layers_class": 5,
+    "side_layers": "突出部＋五層縱艙；第 3、4 層裝液體，外兩層、最內層及突出部為空艙；端部炮塔旁省去第五層並加裝最多 3.75 吋裝甲",
+    "tds_depth_m": 5.64,
+    "design_charge_kg_tnt": 317.5,
+    "triple_bottom_m": 1.75,
+    "tds_plating_mm": [
+      10,
+      10,
+      16,
+      19,
+      11
+    ],
     "exact_compartment_count": null,
+    "main_transverse_bulkheads": null,
     "watertight_connections": null
+  },
+  "sensors": {
+    "sources": [
+      8,
+      16,
+      17
+    ],
+    "level": "本艦",
+    "report_date": "1942-11-27",
+    "search": [
+      {
+        "type": "SG",
+        "note": "主要水面搜索，前桅遮蔽艉向約 60°（NavSource 作 80°）"
+      },
+      {
+        "type": "CXAM",
+        "note": "陸地回波干擾，效果不佳"
+      },
+      {
+        "type": "SC",
+        "note": "報告僅一處提及，可能為誤植；Friedman 只列 CXAM 與 SG"
+      }
+    ],
+    "main_fc": {
+      "radar": "FC（Mk 3）",
+      "count": 2,
+      "directors": "Mk 38 主炮指揮儀 2 座"
+    },
+    "secondary_fc": {
+      "radar": "FD（Mk 4）",
+      "directors_inferred": 4,
+      "note": "報告提及 FD 7、9、10 及副炮指揮儀 3、4；初裝數 Friedman 3 Mk 3＋4 Mk 4，艦級頁 2＋3，相互衝突"
+    },
+    "searchlights": null,
+    "searchlight_note": "報告僅提及一具 24 吋燈罩破裂；艦級頁稱舯部兩具探照燈改為 1.1 吋炮座。數量與 36 吋口徑未證實",
+    "star_shell": "副炮 9 號座及指揮儀 4 發射照明彈"
+  },
+  "ammunition": {
+    "sources": [
+      3,
+      4,
+      8
+    ],
+    "main_stowage_rounds": {
+      "I": 404,
+      "II": 525,
+      "III": 404,
+      "total": 1333,
+      "drill": 27,
+      "level": "同級"
+    },
+    "main_per_gun_approx": 148,
+    "secondary_per_gun": 450,
+    "secondary_level": "同級",
+    "expended_night": {
+      "level": "本艦",
+      "main_16in": 117,
+      "phase1": 42,
+      "phase2": 75,
+      "secondary_5in": 460,
+      "star_shell": 62
+    }
   },
   "sources": [
     {
@@ -308,6 +467,31 @@
       "id": 16,
       "title": "華盛頓號改裝年表（二手彙編）",
       "url": "https://en.wikipedia.org/wiki/USS_Washington_%28BB-56%29"
+    },
+    {
+      "id": 17,
+      "title": "英文維基・北卡羅來納級（轉引 Friedman、Garzke & Dulin）",
+      "url": "https://en.wikipedia.org/wiki/North_Carolina-class_battleship"
+    },
+    {
+      "id": 18,
+      "title": "History of War・北卡羅來納級",
+      "url": "https://www.historyofwar.org/articles/weapons_north_carolina_class_battleships.html"
+    },
+    {
+      "id": 19,
+      "title": "德文維基・北卡羅來納級",
+      "url": "https://de.wikipedia.org/wiki/North-Carolina-Klasse"
+    },
+    {
+      "id": 20,
+      "title": "日文維基・ノースカロライナ級戦艦",
+      "url": "https://ja.wikipedia.org/wiki/%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%AB%E3%83%AD%E3%83%A9%E3%82%A4%E3%83%8A%E7%B4%9A%E6%88%A6%E8%89%A6"
+    },
+    {
+      "id": 21,
+      "title": "英文維基討論頁・BB-56 前甲板 20 mm 疑義",
+      "url": "https://en.wikipedia.org/wiki/Talk:USS_Washington_(BB-56)"
     }
   ]
 }
