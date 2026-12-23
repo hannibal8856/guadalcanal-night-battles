@@ -15,7 +15,7 @@ const src=[
 ['NavWeaps・25 mm 九六式','https://navweaps.com/Weapons/WNJAP_25mm-60_mg.htm']
 ].map(([title,url],i)=>({id:i+1,title,url}))
 const d={id:'IJN_Kirishima_194211',ship:'Kirishima',class:'Kongō',date:'1942-11-13 / 1942-11-14–15',
-scope:'第一、二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。時間依各來源原文，未換算時區。',
+scope:'第一、二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。時間依各來源原文，未換算時區；日本時加 2 小時即本專案主鐘，沉沒 01:23／01:25 日本時＝主鐘 03:23／03:25。',
 config:'第二次改裝 1936-06-08 完工；1940-11-15 中壓渦輪改良完工；1942 年 5 月佐世保、7 月吳另有防空改裝，細節不明。',
 hull:{sources:[5,6,7],level:'本艦',length_m:222.65,waterline_m:219.61,waterline_level:'同級（榛名）',beam_m:31.02,beam_note:'含防雷突出部；水線寬 29.04 m 為同級',standard_t:31980,trial_t:[36668,36897],full_load_t:39141,draft_m:[9.72,10.29],complement:[1303,1318],between_perpendiculars_m:null,
 conflicts:['全長 222.05 m 為榛名（同級）','標準排水量同級表另列 32,156 長噸','編制同級表 1,437 人','試航排水量 36,668／36,897 t 兩說','吃水 9.72／10.29 m 兩說']},

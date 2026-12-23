@@ -1,11 +1,11 @@
 // 通用艦艇檔案產生器：讀 work/ships/*.json，輸出 outputs/<file>.json 與 .html。
-// 層級：本艦、同級、推定。時間 basis：main＝本專案主鐘（美國海軍年表）；lundgren＝Lundgren 當地時，比主鐘快 1 小時；jst＝日本時間，比主鐘慢 1 小時。
+// 層級：本艦、同級、推定。時間 basis：main＝本專案主鐘（美國海軍年表）；lundgren＝Lundgren 當地時，比主鐘快 1 小時；jst＝日本時間，比主鐘慢 2 小時（兩夜皆同，2026-12-24 核定）。
 // 資料格式見 ships/README.md。
 const fs=require('fs'),path=require('path'),prof=require('./profile/render.cjs')
 const dir=path.join(__dirname,'ships')
-const OFF={main:0,lundgren:-60,jst:60}
+const OFF={main:0,lundgren:-60,jst:120}
 const toMain=(t,b)=>{if(!(b in OFF))throw Error('未知時間基準 '+b);const m=+t.slice(0,2)*60+ +t.slice(2,4)+OFF[b];const n=((m%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-if(toMain('0100','lundgren')!=='00:00'||toMain('0125','jst')!=='02:25'||toMain('2316','main')!=='23:16'||toMain('0030','lundgren')!=='23:30')throw Error('時間換算錯誤')
+if(toMain('0100','lundgren')!=='00:00'||toMain('0125','jst')!=='03:25'||toMain('2133','jst')!=='23:33'||toMain('2316','main')!=='23:16'||toMain('0030','lundgren')!=='23:30')throw Error('時間換算錯誤')
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const THEME={日:{bg:'#1d0f12',fg:'#f1e6e3',a:'#f0a99a',h:'#5d3a3e',art:'#33191d',b:'#ffd58a',td:'#553236',th:'#e9b8ae',btn:'#562c31',lv:'#a86d66',lvt:'#f0c3b8',pr:'#7a3a33',hull:'#8e7375',ring:'#93605d',grid:'#5a3a3c',off:'#9d8c8d',bar:'#5d3c3f',navy:'大日本帝國海軍'},
 美:{bg:'#0b1c1a',fg:'#e2efec',a:'#8fdccb',h:'#2f5550',art:'#123430',b:'#ffd18a',td:'#2c4f4a',th:'#a8d8cc',btn:'#22504a',lv:'#5e9c90',lvt:'#bfe6dc',pr:'#2c6a5e',hull:'#6f8f8a',ring:'#4d7d75',grid:'#2f5550',off:'#8a9c98',bar:'#2f5550',navy:'美國海軍'}}
