@@ -14,7 +14,7 @@
 - [南達科他號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB57-1942.html) · [BB-57 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB57-1942.json)　含電力故障成因、原文時間與主鐘對照、損傷各說、旗艦所知。
 - [愛宕互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/Atago-1942.html) · [愛宕 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Atago-1942.json)　近藤旗艦，含五塔射界、魚雷 16 管＋備雷 8、Lundgren 艦上時序（換算主鐘）、命中各說。
 - 第二夜其餘 16 艘艦艇檔案（research/<英文艦名>-1942.html／.json）：高雄、普雷斯頓、格溫、沃克、班漢、長良、川內、綾波、浦波、敷波、白雪、初雪、雷、五月雨、朝雲、照月；12-24 名冊改採電後補電（雷檔改為第一夜）。
-- 第一夜其餘 20 艘艦艇檔案：舊金山、波特蘭、海倫娜、亞特蘭大、朱諾、庫欣、拉菲、巴頓、艾倫沃德、蒙森、佛萊契爾、奧班農、斯特雷特（班漢級）、比叡、曉、夕立、春雨、村雨、天津風、雪風。主要依據 Lundgren 與 Sposato《The Naval Battle for Henderson Airfield, First Night》（navweaps PDF，逐分鐘重建）、ONI 戰鬥紀要、BuShips 損害報告、TROM 與英日文維基；巴頓、艾倫沃德、蒙森、佛萊契爾、奧班農五檔未採用 Lundgren 第一夜重建，待補。[艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html) 的名冊表可點艦名進入。
+- 第一夜其餘 20 艘艦艇檔案：舊金山、波特蘭、海倫娜、亞特蘭大、朱諾、庫欣、拉菲、巴頓、艾倫沃德、蒙森、佛萊契爾、奧班農、斯特雷特（班漢級）、比叡、曉、夕立、春雨、村雨、天津風、雪風。主要依據 Lundgren 與 Sposato《The Naval Battle for Henderson Airfield, First Night》（navweaps PDF，逐分鐘重建）、ONI 戰鬥紀要、BuShips 損害報告、TROM 與英日文維基；巴頓、艾倫沃德、蒙森、佛萊契爾、奧班農五檔已於 12-24 以 Lundgren 第一夜重建補強（蒙森報告時刻依 Lundgren 減 20 分鐘；艾倫沃德、蒙森當晚 5 吋為 4 門；Lundgren 推定佛萊契爾魚雷誤擊波特蘭，列為待證）。[艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html) 的名冊表可點艦名進入。
 - [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　公尺比例側影，分三層：照片描繪（華盛頓號、霧島）、1943 年美國海軍識別卡（ONI 54-R／ONI 41-42 5 級）與 1941 年美軍識別手冊（FM 30-58 日艦 9 級、FM 30-50 美艦 6 級），附名冊對照表，可下載 SVG。
 
 ## 已完成與限制
@@ -41,7 +41,7 @@
 
 ## 續作順序
 
-1. 名冊 41 艘均已完成初稿；各檔 gaps 欄列待查，待有一手資料時再補。下一步可以 Lundgren 第一夜重建補強五艘美驅逐艦，或開始 Godot 遊戲。沿用 bb.cjs／kirishima.cjs／sd.cjs／atago.cjs／ship.cjs 的結構與 level 標示。側影同步收集，缺項見上。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
+1. 名冊 41 艘均已完成初稿；各檔 gaps 欄列待查，待有一手資料時再補。下一步：Godot 遊戲已另開專案（見下）。沿用 bb.cjs／kirishima.cjs／sd.cjs／atago.cjs／ship.cjs 的結構與 level 標示。側影同步收集，缺項見上。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
 2. 使用者希望另做原創 Godot 遊戲，借鑑 SSI Great Naval Battles II 的崗位分工，核心是戰爭迷霧。尚未建立新遊戲專案，不要覆寫既有歷史網站或其他 Godot 遊戲。建議另開專案，使用 GDScript，按階段自動測試、實際啟動、記錄效能、提交並讓本人驗收。
 3. 建議第一個可玩情境為第二夜 23:54–00:03，以華盛頓號辨識不明回波為主。先做俯視圖與可暫停時鐘，保留失聯友艦、矛盾情報、延遲、錯判和照明暴露。玩家及 AI 都只能讀取己方觀測。戰後比對真實狀態。情境與架構仍是提案。
 4. 驗收時固定亂數種子，改變未觀測敵艦航向，確認新報告抵達前介面、提示和 AI 不洩漏真實狀態。遊戲以公尺、秒、真方位運算，切勿沿用網頁像素位置作物理資料。
