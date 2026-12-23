@@ -1,3 +1,4 @@
+const DONE=Object.fromEntries(require('fs').readdirSync(__dirname+'/ships').filter(f=>f.endsWith('.json')).map(f=>[JSON.parse(require('fs').readFileSync(__dirname+'/ships/'+f,'utf8')).rid,'初稿完成']))
 const urls=["https://www.navypedia.org/ships/usa/us_bb_ncarolina.htm","https://www.navypedia.org/ships/usa/us_bb_sdakota.htm","https://navypedia.org/ships/usa/us_cr_new_orleans.htm","https://navypedia.org/ships/usa/us_cr_portland.htm","https://navypedia.org/ships/usa/us_cr_brooklyn.htm","https://navypedia.org/ships/usa/us_cr_atlanta.htm","https://www.navypedia.org/ships/usa/us_dd_mahan.htm","https://navypedia.org/ships/usa/us_dd_benson.htm","https://navypedia.org/ships/usa/us_dd_benson.htm","https://www.navypedia.org/ships/usa/us_dd_fletcher.htm","https://navypedia.org/ships/usa/us_dd_sims.htm","https://navypedia.org/ships/usa/us_dd_benham.htm","https://www.navypedia.org/ships/japan/jap_bb_kongo.htm","https://www.navypedia.org/ships/japan/jap_cr_takao.htm","https://www.navypedia.org/ships/japan/jap_cr_nagara.htm","https://navypedia.org/ships/japan/jap_cr_sendai.htm","https://www.navypedia.org/ships/japan/jap_dd_fubuki.htm","https://www.navypedia.org/ships/japan/jap_dd_akatsuki.htm","https://navypedia.org/ships/japan/jap_dd_shiratsuyu.htm","https://www.navypedia.org/ships/japan/jap_dd_asashio.htm","https://www.navypedia.org/ships/japan/jap_dd_kagero.htm","https://www.navypedia.org/ships/japan/jap_dd_akitsuki.htm"]
 const classes="北卡羅來納 南達科他 紐奧良 波特蘭 聖路易斯（布魯克林改型） 亞特蘭大 馬漢 班森 格里夫斯 佛萊契爾 西姆斯 班漢 金剛 高雄 長良 川內 吹雪（含綾波型） 曉 白露 朝潮 陽炎 秋月".split(' ')
 let r=['艦名,識別,海軍,艦級,第一夜,第二夜,研究狀態,艦級查考']
@@ -43,5 +44,5 @@ for(let s of `華盛頓 BB-56 0 2
 天津風 Amatsukaze 20 1
 雪風 Yukikaze 20 1
 照月 Teruzuki 21 12`.split('\n')){
-let [name,id,c,t]=s.split(' '),a=t.includes('1'),b=t.includes('2');n1+=a;n2+=b;r.push([name,id,c<12?'美':'日',classes[c],a?'是':'否',b?'是':'否',{'BB-56':'補充二稿','Kirishima':'初稿完成','BB-57':'初稿完成','Atago':'初稿完成'}[id]||'待逐艦查證',urls[c]].join(','))}
+let [name,id,c,t]=s.split(' '),a=t.includes('1'),b=t.includes('2');n1+=a;n2+=b;r.push([name,id,c<12?'美':'日',classes[c],a?'是':'否',b?'是':'否',({'BB-56':'補充二稿','Kirishima':'初稿完成','BB-57':'初稿完成','Atago':'初稿完成',...DONE})[id]||'待逐艦查證',urls[c]].join(','))}
 console.log(r.length-1,n1,n2);require('fs').writeFileSync('outputs/Guadalcanal-roster.csv','\ufeff'+r.join('\r\n'))

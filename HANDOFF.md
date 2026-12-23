@@ -1,6 +1,6 @@
 # 瓜達康納爾海戰｜專案交接
 
-交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島、南達科他與愛宕初稿完成，新增艦艇側影集（照片描繪 2 艘＋1943 年美國海軍識別卡 5 級＋1941 年美軍識別手冊 15 級，名冊 41/41 艘均有側影）。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
+交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島、南達科他與愛宕初稿完成；12-24 第二夜其餘 16 艘初稿完成（第二夜 20 艘全數有艦艇檔案），新增艦艇側影集（照片描繪 2 艘＋1943 年美國海軍識別卡 5 級＋1941 年美軍識別手冊 15 級，名冊 41/41 艘均有側影）。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
 
 ## 成果入口
 
@@ -13,13 +13,14 @@
 - [霧島互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/Kirishima-1942.html) · [霧島 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Kirishima-1942.json)　1942 年 11 月配置，含四塔射界、兩夜彈種與第二夜損傷各說並列。
 - [南達科他號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB57-1942.html) · [BB-57 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB57-1942.json)　含電力故障成因、原文時間與主鐘對照、損傷各說、旗艦所知。
 - [愛宕互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/Atago-1942.html) · [愛宕 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Atago-1942.json)　近藤旗艦，含五塔射界、魚雷 16 管＋備雷 8、Lundgren 艦上時序（換算主鐘）、命中各說。
+- 第二夜其餘 16 艘艦艇檔案（research/<英文艦名>-1942.html／.json）：高雄、普雷斯頓、格溫、沃克、班漢、長良、川內、綾波、浦波、敷波、白雪、初雪、雷、五月雨、朝雲、照月。[艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html) 的名冊表可點艦名進入。
 - [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　公尺比例側影，分三層：照片描繪（華盛頓號、霧島）、1943 年美國海軍識別卡（ONI 54-R／ONI 41-42 5 級）與 1941 年美軍識別手冊（FM 30-58 日艦 9 級、FM 30-50 美艦 6 級），附名冊對照表，可下載 SVG。
 
 ## 已完成與限制
 
 兩份逐艦圖可切換美軍、日軍與戰後全景，逐分鐘播放，每五分鐘記筆記，支援縮放、失聯標示、觀測紀錄和天氣提示。筆記須在離開前匯出。這是固定歷史回放，玩家不會改變戰果。主圖用手繪節點插值，沒有真實比例尺。僅獨立觀測圖使用實際距離。天候文字與報告依時間觸發，尚無動態視線或彈道運算。各方圖彙整己方報告，不能當成旗艦實時所知。
 
-名冊按既有劇本整理，兩夜合計 41 艘不同艦艇，6 艘重複出戰。逐艦裝備仍須核實。BB-56、霧島、BB-57 與愛宕已完成研究稿，其餘待查。JSON 的 null 代表未知或不適用；魚雷數量 0 是確認無裝備。主炮名義迴旋不等於安全射界。各區段以 level 標示本艦、同級或推定，衝突值並列於 conflicts，不擇一。外型已有示意和照片索引，未製作 3D 模型。
+名冊按既有劇本整理，兩夜合計 41 艘不同艦艇，6 艘重複出戰。逐艦裝備仍須核實。BB-56、霧島、BB-57、愛宕與第二夜其餘 16 艘已完成研究稿，其餘待查。JSON 的 null 代表未知或不適用；魚雷數量 0 是確認無裝備。主炮名義迴旋不等於安全射界。各區段以 level 標示本艦、同級或推定，衝突值並列於 conflicts，不擇一。外型已有示意和照片索引，未製作 3D 模型。
 
 - BB-56 已補：軸系對應（同級：1 號主機艙右外軸、2 號左外、3 號右內、4 號左內）、副炮艏艉座 ±150°／舷側 ±80°（同級）、舷側水下防護五層加突出部及設計抗爆量、SG／CXAM／FC／FD 雷達與指揮儀、艙載及當晚實耗彈藥、.50 機槍 0 挺。20 mm 依 Friedman 轉引為 40 門，但前甲板炮位疑未裝，仍列待核。橫向裝甲壁 279／282 並列，各來源分記。
 - BB-56 仍缺：逐座副炮極限、主橫艙壁數、高速迴轉試驗、探照燈數與口徑、1942 年 11 月螺旋槳葉數、Garzke & Dulin 原值。14.5 節、575 碼戰術直徑是艦級二手資料，不可外推高速曲線。
@@ -31,11 +32,15 @@
 - 1943 年識別卡層：東卡羅來納大學數位典藏的《Recognition Pictorial Manual of Naval Vessels》（https://digital.lib.ecu.edu/11462，1943-06，584 頁，收 ONI 54-R 美艦卡與 ONI 41-42 日艦卡）。補上南達科他（掃描第 39 頁）、亞特蘭大（111）、佛萊契爾（121）、馬漢（139）、秋月型（395，美方稱照月級，估全長 405 呎，實際約 440 呎）。該站擋自動下載；分塊是在瀏覽器以 IIIF 原解析度 1:1 顯示後截圖，存於本機 photos-review/oni-tiles（未入庫，檔名含頁碼與座標）。profile/oni.cjs 讀分塊重建（需 npm i jpeg-js），onitrace.cjs 負責拼接、清除高度線（掃描微傾，實線分 200 px 直條偵測；點線依位置清除）、填網點與內部孔洞。佛萊契爾、馬漢高度依卡上桅高校正。南達科他艦艇頁已改用此側影（同級識別圖）。同一本手冊也有 1941 手冊各級的 1943 年版，可再比對。
 - 愛宕：近藤旗艦，艦長伊集院松治大佐。1942 年 11 月無雷達（首裝二二號為 1943-11），推定。主炮 E 型 5 座，NavWeaps 列約 ±120°，設計仰角 70°、實用 55°。魚雷 61 cm 四聯 4 座 16 管、備雷 8、共 24 枚（同級），兩舷各 8 管為推定。Lundgren 引愛宕戰鬥摘要：20 cm 徹甲 55＋零式 6、12.7 cm 49、25 mm 15、魚雷 19 枚（超過 16 管，表示當晚已再裝填）；TROM 與英文頁作 8 枚。探照燈 0101–0104（主鐘 00:01–00:04）。所受命中 Lundgren 2 發（南達科他），其他來源 1 發（5 吋或「12 cm」，射手南達科他或華盛頓各說）；愛宕自報未命中南達科他。愛宕把華盛頓號認作北卡羅來納級、第二艘認作愛達荷級。側影暫用 1941 手冊 FM-Atago。
 - 愛宕仍缺：舵數、戰術直徑、缶室與軸系、主炮飛行時間、逐塔射界與 3 號塔前射、魚雷裝填時間與發射管射界、探照燈數與口徑、13 mm 確數（2／4 座）、當晚傷亡、1943 年 ONI 高雄型識別卡側影。
+- 通用艦艇檔案：work/ship.cjs 讀 work/ships/*.json（格式見 ships/README.md），每艘一份資料檔，產生器自我檢查時間換算、射界門數、魚雷總數與來源編號；名冊與側影集名冊表自動依資料檔標示完成並加連結。16 艘由六組研究代理分頭查證，各檔 gaps 欄列待查。
+- 時間基準：第二夜美方戰鬥報告、海軍情報局戰鬥紀要、DANFS、Lundgren 與 CombinedFleet TROM 多為當地時，比主鐘快 1 小時。**日本時間的換算未定**：日文維基「23:17（日本時間午後 9 時 19 分）」與綾波沉沒時刻顯示主鐘＝日本時＋2 小時；Lundgren 霧島損傷分析「日本時 01:25／當地 03:25」顯示＋1 小時；朝雲戰鬥詳報兩種對應都有。日本時間事件只寫在各檔「日方時刻」文字，不進時間軸。霧島頁的時間未換算。
+- 名冊爭議：第二夜木村隊的曉型驅逐艦，Lundgren 作雷，電的 TROM、英日文維基戰役條與五月雨條作電；雷的 TROM 無 14–15 日紀錄、17 日抵特魯克修理。本專案名冊與夜戰頁沿用雷，雷檔案已並列此爭議，尚未改動名冊，待使用者決定。
+- 其他值得注意：沃克、普雷斯頓 1942 年已拆 3 號 5 吋炮（各 4 門）；格溫 5 門與 Lundgren「四門齊射」不合；吹雪型、曉型 1942 年用九〇式而非九三式魚雷（推定，吹雪型部分艦 1943-08 起才換）；川內保留原八年式連裝發射管；所有日艦 1942 年 11 月均無雷達（多為推定）。
 - 霧島仍缺：垂線間長、戰術直徑、鍋爐室與主機室數、軸系、主炮飛行時間、1942 年 11 月 25 mm 與 13.2 mm 確數、探照燈數與口徑、指揮所配置。研究時 Navypedia 回應錯誤，未採用其數字。
 
 ## 續作順序
 
-1. 華盛頓號、霧島、南達科他、愛宕已完成；上列缺項待有一手資料時再補。下一艘為高雄（可大量沿用 atago.cjs 的同級資料），沿用 bb.cjs／kirishima.cjs／sd.cjs／atago.cjs 的結構與 level 標示。側影同步收集，缺項見上。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
+1. 第二夜 20 艘均已完成初稿；上列缺項待有一手資料時再補。下一步可補第一夜其餘 21 艘（新艦加 ships/*.json 即可），或先解決日本時間換算與雷／電爭議。沿用 bb.cjs／kirishima.cjs／sd.cjs／atago.cjs／ship.cjs 的結構與 level 標示。側影同步收集，缺項見上。每筆記錄區分本艦、同級、遊戲假設，附來源與日期。魚雷分管數、備雷、裝填和各速段射程。
 2. 使用者希望另做原創 Godot 遊戲，借鑑 SSI Great Naval Battles II 的崗位分工，核心是戰爭迷霧。尚未建立新遊戲專案，不要覆寫既有歷史網站或其他 Godot 遊戲。建議另開專案，使用 GDScript，按階段自動測試、實際啟動、記錄效能、提交並讓本人驗收。
 3. 建議第一個可玩情境為第二夜 23:54–00:03，以華盛頓號辨識不明回波為主。先做俯視圖與可暫停時鐘，保留失聯友艦、矛盾情報、延遲、錯判和照明暴露。玩家及 AI 都只能讀取己方觀測。戰後比對真實狀態。情境與架構仍是提案。
 4. 驗收時固定亂數種子，改變未觀測敵艦航向，確認新報告抵達前介面、提示和 AI 不洩漏真實狀態。遊戲以公尺、秒、真方位運算，切勿沿用網頁像素位置作物理資料。
@@ -61,10 +66,11 @@ node work/roster.cjs
 node work/kirishima.cjs
 node work/sd.cjs
 node work/atago.cjs
+node work/ship.cjs
 node work/profile/gallery.cjs
 ~~~
 
-check.cjs 和 make2.cjs 會重建未加入觀測圖的中間檔，之後必須跑 add.cjs 一次。site.cjs 會生成 work/site/guadalcanal 下三頁，核對差異後才更新儲存庫根目錄。bb.cjs、kirishima.cjs、sd.cjs、atago.cjs、profile/gallery.cjs 和 roster.cjs 產出至 outputs，發布時同步至 research（側影 SVG 在 research/profiles）；kirishima.cjs、sd.cjs 與 atago.cjs 內含射界與時間換算自我檢查。bb.cjs 與 kirishima.cjs 透過 profile/render.cjs 讀取 profiles.json 繪製側影。_source 須維持 LF 換行，已由 .gitattributes 強制；若取出為 CRLF，make2.cjs 的艦種正規式替換會失效，第二夜頁的艦種分類會變成第一夜的對照。game-design.html 為獨立手寫檔。測試使用模擬 DOM，仍須實機確認版面、手機操作及列印。公開資料不含私人對話或登入資訊。
+check.cjs 和 make2.cjs 會重建未加入觀測圖的中間檔，之後必須跑 add.cjs 一次。site.cjs 會生成 work/site/guadalcanal 下三頁，核對差異後才更新儲存庫根目錄。bb.cjs、kirishima.cjs、sd.cjs、atago.cjs、ship.cjs、profile/gallery.cjs 和 roster.cjs 產出至 outputs，發布時同步至 research（側影 SVG 在 research/profiles）；kirishima.cjs、sd.cjs 與 atago.cjs 內含射界與時間換算自我檢查。bb.cjs 與 kirishima.cjs 透過 profile/render.cjs 讀取 profiles.json 繪製側影。_source 須維持 LF 換行，已由 .gitattributes 強制；若取出為 CRLF，make2.cjs 的艦種正規式替換會失效，第二夜頁的艦種分類會變成第一夜的對照。game-design.html 為獨立手寫檔。測試使用模擬 DOM，仍須實機確認版面、手機操作及列印。公開資料不含私人對話或登入資訊。
 
 ## 史料起點
 
