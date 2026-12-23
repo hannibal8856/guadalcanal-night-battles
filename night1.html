@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>鐵底灣｜逐艦推演</title>
+<style>
+*{box-sizing:border-box}body{background:#071522;color:#e6eff6;font:16px/1.65 "Microsoft JhengHei",sans-serif;margin:auto;padding:2vw;max-width:1700px}header,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2,p{margin:5px 0 12px}h1{font-size:28px;margin-right:auto}small,a,summary{color:#aac7d8}button,select,textarea{font:inherit;color:inherit;background:#142c40;border:1px solid #355267;border-radius:6px;padding:6px 12px;cursor:pointer}button:hover,button.on{color:#071522;background:#f7cd86}main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(315px,1fr);gap:16px;margin:14px 0}aside,section{background:#102638;padding:15px;border-radius:10px}aside{font-size:15px}svg{width:100%;display:block;background:#091e2f;border-radius:7px;touch-action:none}input[type=range]{flex:1;min-width:130px}input{accent-color:#f7cd86}b,time{color:#ffda90}time{font:bold 26px monospace}label,summary{cursor:pointer}textarea,select{width:100%;margin:5px 0}textarea{cursor:text}hr{border:0;border-top:1px solid #315065;margin:15px 0}.unit{cursor:pointer}#fleet button{font-size:14px;margin:3px;padding:4px 8px}#log{white-space:pre-line}summary{margin:10px 0} @media(max-width:930px){main{display:block}section{padding:6px}aside{margin-top:10px}}
+
+#ranges{margin-top:12px;background:#091e2f;padding:12px;border-radius:8px;font-size:14px}
+.dist{display:grid;grid-template-columns:minmax(116px,30%) 1fr 46px;align-items:center;text-align:left;font-size:13px;gap:4px;font-variant-numeric:tabular-nums}.dist div{background:repeating-linear-gradient(90deg,#35536b 0 1px,transparent 1px 25%)}.dist i{display:block;height:10px}.dist strong{text-align:right}
+.rangeRow,.report{display:block;width:100%;background:transparent;text-align:left;padding:4px;border:0;border-bottom:1px solid #1e3e55}.report{font-size:13px}#ranges svg{max-height:235px}#ranges p{margin:6px 0} #ranges details{max-height:175px;overflow:auto}
+</style>
+<div class="bar"><a href="./index.html">← 瓜島夜戰首頁</a>　<a href="night2.html">切換至第2夜 →</a></div><header><h1>鐵底灣　<small>逐艦推演</small></h1><small>1942 年 11 月 13 日　瓜島當地時間</small></header>
+<nav><button onclick="side(1)">美軍</button><button onclick="side(2)">日軍</button><button onclick="side(0)">戰後全景</button>　<button onclick="step(-5)">−5 分</button><time></time><input aria-label="時間" type=range min=0 max=70 value=0 oninput="go(+this.value)"><button onclick="step(5)">＋5 分</button><button id=play onclick="run()">播放</button></nav>
+<div style="padding:10px 14px;background:#112e40;margin-top:10px;border-left:3px solid #90ccda" id="weather"></div><main><section><div class=bar><label><input type=checkbox id=trail checked>航跡</label><label><input type=checkbox id=labels checked>艦名</label><label><input type=checkbox id=fire checked>交戰</label><label><input type=checkbox id=rad checked>索敵</label><button onclick="zoom(1.4)">＋</button><button onclick="zoom(1/1.4)">−</button><button onclick="reset()">全圖</button></div>
+<svg id=sea viewBox="0 0 1000 665" aria-label="北向上戰術示意圖"></svg>
+<small>拖曳移圖，點選艦艇追蹤。<span style="color:#66d9ff">▲ 美軍</span>　<span style="color:#ff9181">▲ 日軍</span>　◇ 接觸　× 退出追蹤　虛線為推估航跡<br>黃色扇形為照射，橙線為炮擊，青色點線為魚雷攻擊關係。無比例尺，勿依圖測距。</small>
+<details open><summary>觀測距離圖　｜　依視角和時間更新</summary><div id="ranges"></div></details><div id=fleet></div></section>
+<aside><small id=phase></small><h2 id=head></h2><p id=info></p><div id=log></div><hr><b>逐艦查詢</b><select id=pick></select><div id=bio></div><hr>
+<b>指揮席筆記</b><p id=q></p><textarea rows=3 placeholder="記下敵情判斷、依據和決定…" id=note></textarea>
+<button onclick="reveal()">對照戰後全景</button> <button onclick="save()">匯出筆記</button><br><small>每五分鐘一格，筆記保留至關閉頁面。</small></aside></main>
+<details open><summary>推演規則與史料界線</summary>
+本圖是歷史複盤，決策筆記不改變戰果。雙方模式僅顯示己方模型與局部敵情，不代表旗艦即時掌握各艦。接觸標記不追隨隱藏敵艦。未見報告時留白。全景顯示選定交戰事件，線條連接相關艦艇，不代表實測彈道或命中位置。<br>
+27 艘艦各有獨立示意路線。接戰前按編隊展開，混戰後以相遇、受損與撤離方向設置節點，其間逐分鐘插值。方向為圖上移動方向，並非艦艏實測方位。近戰間距經放大，停止更新的時間為繪圖取捨。只有文字內引用的測距和真方位可作史料讀數。<br>
+01:24 接觸採美軍詳報三群，官方年表合為兩群。01:40–41 目視取 01:41。交戰時刻為約時，炮火與魚雷標示持續數分鐘以便閱讀。各艦時鐘、命中歸屬及目標識別存在分歧。</details>
+<details><summary>史料索引</summary><a href="https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/battle-of-guadalcanal.html">美國海軍戰史｜雷達與交戰報告</a>　<a href="https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/guadalcanal/naval-battle-of-guadalcanal/guadalcanal-chronology.html">美國海軍年表｜時序</a>　<a href="https://www.navweaps.com/index_lundgren/The_Naval_Battle_for_Henderson_Airfield.pdf">Lundgren｜混戰與分隊動向，參照圖 23</a>　<a href="https://www.combinedfleet.com/hiei2.htm">比叡行動紀錄</a></details>
+<details><summary>觀測資料來源與讀圖方式</summary>戰術主圖無比例尺，距離條與方位圖另用真實距離。優先顯示當分鐘的報告，再顯示所選艦最近一筆有距離的報告，否則顯示其他己艦最近一筆。歷史報告不表示仍在追蹤。瞭望可使用光學器材，初見、識別和開火分開記錄。<br>
+<a href="https://www.ibiblio.org/hyperwar/USN/ref/RADTHREE/RADTHREE-4.html">美軍雷達操作手冊 SG｜範例與限制</a>　<a href="https://www.ibiblio.org/hyperwar/USN/rep/WDR/U.S.S.%20STERETT%20%28DD-407%29%2C%20GUNFIRE%20DAMAGE%20-%20Battle%20of%20Guadalcanal%2C%20November%2013%2C%201942.pdf#page=4">斯特雷特戰損報告</a>　<a href="https://www.navweaps.com/index_lundgren/The_Naval_Battle_for_Henderson_Airfield.pdf#page=7">比叡目視紀錄</a></details><script>
+const night=1
+const sightData=night===1?[
+[4,7,'雷達',27100,312,'海倫娜第一群'],[4,7,'雷達',28000,310,'海倫娜第二群'],[4,7,'雷達',32000,310,'海倫娜第三群'],
+[15,7,'雷達',15000,324,'最近回波'],[20,3,'雷達',11000,287,'奧班農一群'],[20,3,'雷達',8500,318,'奧班農另一群'],
+[21,0,'目視',3000,null,'兩艘驅逐艦，約 01:40–41'],[22,16,'目視',0,null,'夕立見敵，未採用確切距離'],[23,13,'目視',-8000,null,'右舷 5°，四個黑影，距離估計不確定']
+]:[
+[0,9,'目視',0,null,'約 22:13 已見兩個艦影，距離未定'],[13,9,'識別',0,null,'報為兩艘重巡洋艦，艦種待核'],[42,9,'雨幕',0,null,'陣雨使目視接觸中斷'],[45,4,'雷達',19600,115,'首次雷達接觸，採 Lundgren 時序'],[50,10,'目視',0,null,'浦波重新取得接觸，艦種未明'],
+[61,5,'目視',18100,330,'首輪開火前後，月光下三個模糊艦影，時間約數'],[72,2,'目視',9000,null,'月光下見艦影，估為大型驅逐艦或輕巡'],[72,4,'雷達',9700,340,'CXAM 回波，非 SG'],[75,13,'目視',-4000,null,'右舷 25°，向旗艦報告'],[93,5,'照射',5000,null,'受探照燈照射時估距'],[97,6,'目視',-10000,125,'瞭望員見大型敵艦，附近已有炮火及照明'],[103,-1,'月落',0,null,'自然光減弱，探照燈與火光更顯眼'],[105,4,'開火',8400,8,'主炮射擊距離，並非首次發現距離'],[122,4,'雷達',13800,49,'另一群快速目標']]
+function jumpSight(i){if(timer)run();let [m,j]=sightData[i];if(j>=0)sel=j;go(m)}
+function sightDraw(){
+let allowed=(j)=>j<0||!k||k===(j<(night===1?13:6)?1:2)
+let records=sightData.map((a,i)=>[...a,i]).filter(([m,j])=>allowed(j)&&m<=t).reverse()
+let data=records.filter(r=>r[3]),hot=data.find(r=>r[1]===sel&&r[0]===t)||data.find(r=>r[0]===t)||data.find(r=>r[1]===sel)||data[0]
+let weather=night===1?'第一夜｜雨區過後仍昏暗。斯特雷特報告艦艇約 4,000 碼（3.66 公里），顯著地標達 15,000 碼。此值只代表該艦環境。':t<42?'第二夜｜月光下，艦影與背景的對比影響辨識。':t<50?'22:57 起｜局部陣雨遮蔽視線。雨幕不一定覆蓋全海域。':t<103?'月落前｜月光可映出遠方艦影，仍可能誤判數量與艦種。':'23:58 月落後｜Lundgren 估能見度由 9 miles 降至 3 miles。此為環境變化，並非每艘艦的視距。'
+let out='<b>索敵距離　／　'+stamp(t)+'</b><p>'+weather+'</p>'
+let keycolor={'雷達':'#6edcff','目視':'#ffd081','開火':'#ff9184','照射':'#dbc3ff','環境':'#afe4b4','參考':'#91aabd'}
+let km=v=>v<0?-v/1000:v*.0009144
+let bar=(n,v,type)=>'<div class="dist"><span>'+n+'</span><div><i style="width:'+km(v)*2.5+'%;background:'+keycolor[type]+'"></i></div><strong>'+km(v).toFixed(2)+'</strong></div>'
+out+='<div class="dist"><span>距離比較</span><div style="display:flex;justify-content:space-between">0<span>10</span><span>20</span><span>30</span>40</div><strong>公里</strong></div>'
+if(k!==2){
+out+=bar('SG 例・戰艦',40000,'參考')+bar('SG 例・驅逐艦',25000,'參考')
+if(night===1)out+=bar('環境・對艦',4000,'環境')
+}
+for(let [m,j,a,v,b,d,i] of [...data].sort((a,b)=>(b===hot)-(a===hot)))out+='<button class="rangeRow" onclick="jumpSight('+i+')" title="'+d+'">'+bar(stamp(m)+' '+names[j]+'・'+a,v,a)+'</button>'
+if(!data.length)out+='<p>目前沒有附距離的己方報告。</p>'
+out+='<small>灰藍為美軍《雷達操作手冊》SG 範例，非兩艘實艦的保證搜索半徑。天線高度、島影、目標大小與海況都會改變結果。點距離列回到報告時刻。</small>'
+let r=hot
+if(r){
+let [m,j,a,v,b,d]=r
+out+='<p><b>'+stamp(m)+' '+names[j]+'　'+a+'</b>　'+(v<0?-v+' 公尺':v.toLocaleString('en-US')+' 碼')+' · '+km(v).toFixed(2)+' 公里 · '+(km(v)/1.852).toFixed(2)+' 海里<br>'+d+'</p>'
+if(b!==null){
+let radius=km(v)*3.5,x=155+radius*Math.sin(b*Math.PI/180),y=145-radius*Math.cos(b*Math.PI/180)
+out+='<svg viewBox="0 0 410 300"><g stroke="#3a5970" fill="none">'+[35,70,105,140].map(q=>'<circle cx="155" cy="145" r="'+q+'"/>').join('')+'<path d="M15 145H295M155 5V285"/></g><g font-size="14" fill="#ccdfeb"><text x="161" y="20">北</text><text x="305" y="64">真方位 '+b+'°</text><text x="305" y="89">每圈 10 km</text><text x="305" y="141">● '+names[j]+'</text><text x="305" y="166">◆ '+a+'</text><text x="305" y="212">報告快照</text></g><path d="M155 145L'+x+' '+y+'" stroke="'+keycolor[a]+'" stroke-width="2"/><circle cx="155" cy="145" r="4" fill="white"/><path transform="translate('+x+' '+y+')" d="M0 -6L6 0 0 6 -6 0Z" fill="'+keycolor[a]+'"/></svg>'
+}else out+='<small>未取得可靠真方位，僅比較距離。右舷角相對艦艏。</small>'
+}
+out+='<details open><summary>已收到的報告　'+records.length+' 筆</summary>'+records.map(([m,j,a,v,b,d,i])=>'<button class="report" onclick="jumpSight('+i+')">'+stamp(m)+'　'+(j<0?'天候':names[j])+' · '+a+'　'+d+(v?'　'+km(v).toFixed(2)+' km':'')+(b===null?'':'　'+b+'°')+'</button>').join('')+'</details>'
+$('#ranges').innerHTML=out
+}
+
+
+const D= {"rows":[["雨區打亂日軍隊形","阿部先前遇雨折返，延後炮擊。美艦沿瓜島北岸向西，準備截擊。","卡拉漢知道有重艦南下，尚無本圖可定位的雷達接觸。","阿部要重新接近炮擊海域。前衛與主隊間距已拉大。"],["海倫娜首先接觸","01:24 海倫娜在真方位 312°、310°、310° 發現三群回波，距離分別為 27,100、28,000、32,000 碼。","海倫娜透過艦際無線電回報。舊金山艦橋無法直接看到這幅雷達圖。","仍向瓜島接近。沒有證據顯示阿部此刻知道美軍已取得接觸。"],["美軍轉向攔截","01:27 卡拉漢令縱隊右轉兩個羅經點，約 22.5°。兩軍相向靠近。","海倫娜初判敵航向約 134°、航速約 20 節。回波仍不足以辨認艦種。","炮擊隊接近預定海域，仍須兼顧前衛警戒與對岸炮擊準備。"],["最近的一群在哪裡？","各群間距不同。最先相遇的前衛與後方戰艦不能視為同一目標。","約 01:35 最近一群在真方位 324°、約 15,000 碼。追蹤修正敵航向至約 120°。","前衛在主隊前方。未找到可確認阿部已掌握美軍縱隊位置的紀錄。"],["前衛目視接敵","約 01:40–41，庫欣看見夕立、春雨。美軍前衛開始轉向，後艦仍在跟進。","庫欣目視距離約 3,000 碼。奧班農另報 287°、11,000 碼及 318°、8,500 碼等接觸。","日方前衛正與美艦接近。圖中保留回報時差，尚未把接觸傳給旗艦。"],["夕立回報見敵","日軍前衛穿越美軍先頭附近。美軍單縱陣彎折，前後艦面對不同方向的威脅。","庫欣轉向避讓。旗艦須同時確認前衛位置和射界，早先雷達群已難與目視艦影逐一配對。","依戰後重建，阿部約 01:42 收到夕立見敵報告。須由對岸炮擊轉入水面戰，敵艦總數未明。"],["探照燈照亮亞特蘭大","約 01:48 日艦開燈，雙方開火。曉暴露在多艘美艦火力下，亞特蘭大也遭集火。","約 01:50 卡拉漢令奇數艦向右、偶數艦向左開火。隊形已彎折，各艦的左右舷指向不同。","探照燈照出近處巡洋艦，也暴露照射艦。前衛與主隊各自選擇可見目標。"],["旗艦捲入近戰","拉菲近距離通過比叡。亞特蘭大受創，並遭舊金山誤擊。史考特在混戰中陣亡。","近處輪廓與炮焰難以識別。舊金山一度要求停火，無法確認所有艦艇都已收到。","比叡艦橋遭近距離掃射，阿部負傷。艦橋看見的近敵只占美軍一部分。"],["縱隊斷裂","約 01:58 波特蘭中雷，艉部受損，開始向右打轉。巴頓也在這段混戰中遭魚雷擊沉。","舊金山遭重炮命中，卡拉漢陣亡。此後藍圖彙整各艦局部觀察，艦隊已失去統一指揮。","比叡與霧島對近處美艦射擊。可見敵艦燃燒，無從判斷敵方指揮官是否生還。"],["兩艦各報戰果","朱諾中雷後退出主要交火區。海倫娜向天津風開火，迫使其脫離。","朱諾受損，海倫娜能追擊附近目標，卻難掌握前衛倖存艦的位置。","天津風報告向巡洋艦發射魚雷並觀察到命中。命中報告還不能確認目標沉沒。"],["火力短暫沉寂","依 Lundgren 重建，約 02:09–14 出現交火間歇。比叡與部分驅逐艦緩向西北移動。","炮火減弱。各艦只能從最後目擊推測敵向，失去接觸的目標停止更新。","阿部需要確認比叡操舵與各隊位置。美軍還有多少艦艇能攔截，仍無可靠答案。"],["零星交火再起","主交戰區逐漸拉開，零散驅逐艦仍在近距離搜索。受創艦無法隨隊機動。","殘存各艦重新辨認近處艦影。圖中不再沿用早先雷達航向外推敵艦。","日艦分散在不同方位，旗艦已難迅速恢復原來的炮擊隊形。"],["蒙森遭照射","約 02:20 蒙森遭探照燈照射及密集炮擊，燃起大火，逐漸失去戰鬥能力。","蒙森的雷達已失效，依賴目視與無線電。照明方向暴露局部威脅，無法辨清完整編隊。","照射艦可集中攻擊孤立目標。這項局部戰果不能證明通往機場的海面已清空。"],["各艦逐步脫離","比叡操舵困難。霧島仍有戰力，日軍主隊已與部分前衛分離。","倖存巡洋艦開始尋找友艦並設法重整。波特蘭仍受操舵問題所困。","阿部面對旗艦受損、兵力分散與敵情不明。圖中北移表示脫離趨勢，撤令時間未精確定位。"],["主戰鬥結束","約 02:30 大規模交火結束。日軍未實施原定戰艦岸轟。比叡仍在瓜島附近，白天空襲尚未開始。","倖存艦艇脫離、收攏。此時仍無法確認日軍戰艦的最終命運。","阿部放棄本次炮擊。霧島等艦脫離，比叡受操舵故障限制，未能隨隊遠離。"]]}
+const $=s=>document.querySelector(s),C=['#69d9ff','#ff9584'],names='庫欣 拉菲 斯特雷特 奧班農 亞特蘭大 舊金山 波特蘭 海倫娜 朱諾 艾倫沃德 巴頓 蒙森 佛萊契爾 比叡 霧島 長良 夕立 春雨 曉 雷 電 天津風 雪風 照月 朝雲 村雨 五月雨'.split(' ')
+const points=[
+[425,318,405,270,397,255,397,255],[445,334,442,288,431,238,419,215],[464,350,386,305,344,241,615,150],[483,366,478,276,410,206,680,125],[502,382,513,354,527,370,535,380],[521,398,481,330,418,309,815,374],[540,414,512,376,468,414,458,427],[559,430,557,394,572,336,865,415],[578,446,593,415,631,397,924,460],[597,462,628,428,583,295,694,199],[616,478,655,440,684,401,684,401],[635,494,682,463,685,347,384,202],[654,510,713,493,754,407,915,251],
+[321,194,410,303,376,335,195,209],[283,231,338,354,368,421,509,61],[392,154,510,225,550,286,598,80],[508,320,625,387,648,475,305,340],[533,289,687,348,755,297,779,61],[368,341,450,393,452,394,452,394],[315,305,396,377,330,369,172,288],[278,282,305,394,278,334,218,246],[459,129,720,353,695,315,722,98],[411,97,627,263,659,222,692,57],[253,178,295,256,307,192,391,55],[357,80,538,148,573,176,178,107],[302,108,485,185,476,137,456,43],[244,133,386,157,404,113,544,103]]
+let t=0,k=1,sel=5,scale=1,cx=500,cy=332.5,timer,last=1,notes={},drag
+const stop={0:39,1:40,4:39,10:38,11:60,18:34}
+const stamp=m=>new Date((80+m)*60000).toISOString().slice(11,16)
+function pos(j,m){
+m=Math.min(m,stop[j]??70)
+let p=points[j],a=j<13?[600+j*30,470+j*8]:[p[0]*.72-118,p[1]*.75-12],v=[[0,...a],[20,...p.slice(0,2)],[30,...p.slice(2,4)],[40,...p.slice(4,6)],[70,...p.slice(6)]]
+if(j===6&&m>=40)return [444+24*Math.cos((m-40)*.5),414+24*Math.sin((m-40)*.5)]
+if(j===16)v.splice(4,0,[47,560,465],[60,305,340])
+if(j===11)v.splice(4,0,[60,384,202])
+if(j===21)v.splice(2,0,[25,618,247])
+if(j===13)v.splice(3,0,[34,453,300])
+let h=v.findIndex(r=>r[0]>=m);if(!h)return a
+return [1,2].map(i=>v[h-1][i]+(v[h][i]-v[h-1][i])*(m-v[h-1][0])/(v[h][0]-v[h-1][0]))
+}
+const events=[
+[28,31,18,4,0,'曉照射亞特蘭大，探照燈同時暴露自身。'],[28,31,4,18,1,'亞特蘭大向照射方向還擊。'],[29,32,13,4,1,'比叡向亞特蘭大開火。'],[31,35,5,4,1,'友軍誤擊，舊金山炮火波及亞特蘭大。'],[32,36,1,13,1,'拉菲掃射比叡上層建築。'],[35,40,14,5,1,'霧島向舊金山射擊。'],[36,40,21,10,2,'巴頓中雷，通常歸於天津風。'],[39,43,21,8,2,'天津風報稱命中巡洋艦，圖採朱諾為可能目標。'],[42,46,7,21,1,'海倫娜向天津風開火。']]
+const obs=[
+[2,23,27,13,[[472,328]],'01:43 比叡右舷 5° 見四個黑影，約 8 公里，距離不確定。'],
+[1,4,9,7,[[280,176],[216,152],[162,104]],'01:24 海倫娜 SG 雷達。312°／27,100 碼，310°／28,000 碼，310°／32,000 碼。'],
+[1,10,14,7,[[305,182],[370,222]],'01:30 初判敵航向 134°，約 20 節。'],
+[1,15,19,7,[[375,230]],'01:35 最近回波 324°，約 15,000 碼。'],
+[1,20,24,3,[[298,294],[395,193]],'01:40 奧班農回報多群，含 287°／11,000 碼及 318°／8,500 碼。'],
+[1,21,27,0,[[517,305]],'01:41 庫欣目視兩艘驅逐艦，約 3,000 碼。'],
+[2,22,27,16,[[432,332]],'01:42 夕立見敵報告傳至旗艦。'],
+[1,28,33,4,[[446,393]],'探照燈亮起，照射艦暴露。'],[2,28,33,18,[[513,354]],'燈光中出現巡洋艦。'],
+[1,34,40,5,[[408,304],[344,376]],'近處重炮火力，敵我交錯。'],[2,34,40,13,[[480,330],[426,252]],'旗艦附近出現多艘敵艦。'],
+[1,41,46,7,[[690,305]],'海倫娜向附近驅逐艦開火。'],[2,41,46,21,[[644,416]],'天津風觀測目標中雷。'],
+[1,47,54,-1,[[690,305]],'末見，沒有持續追蹤。'],[2,47,54,-1,[[644,416]],'末見，戰果未確認。'],
+[1,60,63,11,[[327,155]],'蒙森遭照射，光源方位為示意。'],[2,60,63,-1,[[384,202]],'局部照射發現一艘敵艦。']]
+function side(n){k=n;if(k)last=k;sel=k===2?13:5;reset()}
+function reveal(){side(k?0:last)}
+function reset(){scale=1;cx=500;cy=332.5;draw()}
+function zoom(z){scale=Math.max(1,Math.min(4,scale*z));if(scale===1)reset();else{[cx,cy]=pos(sel,t);draw()}}
+function go(n){t=Math.min(70,Math.max(0,n));if(scale>1)[cx,cy]=pos(sel,t);draw()}
+function step(n){go(t+n)}
+function run(){if(timer){clearInterval(timer);timer=null;$('#play').textContent='播放';return}if(t===70)go(0);$('#play').textContent='暫停';timer=setInterval(()=>{step(1);if(t===70)run()},1250)}
+function choose(i){sel=i;if(scale>1)[cx,cy]=pos(i,t);draw()}
+const cls=j=>j===13||j===14?'戰艦':j===5||j===6?'重巡洋艦':[4,7,8,15].includes(j)?'輕巡洋艦':'驅逐艦'
+function line(a,b,c,d='',w=2){return '<path d="M'+a+' L'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none"/>'}
+const key=()=>k+'-'+Math.floor(t/5)
+function draw(){document.getElementById("weather").textContent='東南風約 10 節 · 輕浪 · 陰天，月已落　｜　'+(t<28?'斯特雷特號估計對艦能見度約 3.66 公里':'交火後光源改變，不能沿用固定目視範圍'); sightDraw();
+let f=Math.floor(t/5),ids=names.map((_,j)=>j).filter(j=>!k||k===(j<13?1:2)),active=events.filter(e=>e[0]<=t&&t<=e[1]),look=obs.filter(e=>(!k||e[0]===k)&&e[1]<=t&&t<=e[2])
+$('time').textContent=stamp(t);$('input[type=range]').value=t
+document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',[1,2,0][i]===k))
+$('#phase').textContent=['戰後重建','美軍各艦情報','日軍各艦情報'][k]+'　／　'+stamp(f*5)+' 決策格'
+$('#head').textContent=k?(t<28?'搜索與辨認':t<49?'近距離交火':'重整與脫離'):D.rows[f][0]
+$('#info').textContent=k===1&&t<21&&t>=20?'奧班農仍在追蹤多群回波。':D.rows[f][k+1]
+$('#log').textContent=look.map(e=>e[5]).concat(k?[]:active.map(e=>e[5])).join('\n')
+$('#q').textContent=t<22?'已知哪些接觸？還缺哪些情報才能改變航向？':t<35?'目標是否已辨明？哪些友艦可能穿過射界？':t<49?'旗艦還能聯繫哪些艦艇？哪些戰果有待證實？':'如何在敵情不明時收攏部隊？原任務還能繼續嗎？'
+$('#note').value=notes[key()]||''
+$('aside button').textContent=k?'對照戰後全景':'返回原方視角'
+$('#pick').innerHTML=ids.map(j=>'<option value="'+j+'" '+(j===sel?'selected':'')+'>'+names[j]+'　'+cls(j)+'</option>').join('')
+$('#fleet').innerHTML=ids.map(j=>'<button style="color:'+C[+(j>=13)]+';background:'+(j===sel?'#375269':'#0a2033')+'" onclick="choose('+j+')">'+names[j]+'</button>').join('')
+let ended=t>=stop[sel]
+$('#bio').textContent=(sel<13?'美軍縱隊第 '+(sel+1)+' 艘':sel===13?'阿部旗艦':sel===14?'炮擊主力':sel===15?'輕巡洋艦隊':sel<18?'前衛':'警戒兵力')+' · '+(ended?'停止推算，保留末位':sel===6&&t>=38?'中雷後迴旋':sel===13&&t>=40?'操舵受損':sel===8&&t>=43?'受創脫離':sel===5&&t>=40?'艦橋重創':t<28?'接近中':'航跡推估')+(k?'':'。'+active.filter(e=>e[2]===sel||e[3]===sel).map(e=>e[5]).join(''))
+let s='<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#214054"/></pattern></defs><rect width="1000" height="665" fill="url(#grid)"/><g fill="#27494a" stroke="#507470"><path d="M13 295Q18 231 74 249Q132 280 79 336Q19 357 13 295"/><path d="M0 591Q164 544 328 593L550 614 751 584 1000 607V665H0Z"/></g><g fill="#adcabc" font-size="18"><text x="34" y="298">薩沃島</text><text x="130" y="629">瓜島北岸</text><text x="693" y="638">★ 亨德森機場</text><text x="936" y="41">↑ N</text></g>'
+let svg=$('#sea'),w=1000/scale,h=665/scale;cx=Math.min(1000-w/2,Math.max(w/2,cx));cy=Math.min(665-h/2,Math.max(h/2,cy));svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '))
+for(let j of ids)if($('#trail').checked||j===sel){
+let pts=[];for(let m=j===sel?0:Math.max(0,t-15);m<=t;m++)pts.push(pos(j,m))
+s+='<polyline fill="none" points="'+pts.join(' ')+'" stroke="'+C[+(j>=13)]+'" stroke-width="'+(j===sel?3:1.4)+'" opacity="'+(j===sel?1:.48)+'" stroke-dasharray="5 4"/>'}
+if($('#rad').checked)for(let [,start,end,j,arr] of look)for(let p of arr){if(j>=0)s+=line(pos(j,start),p,'#d3bf72','3 7',1.5);s+='<g transform="translate('+p+')"><ellipse rx="29" ry="21" fill="#ffd17418" stroke="#ffd174" stroke-dasharray="4 3"/><text y="6" text-anchor="middle" fill="#ffdb86">'+(start===47?'末見':start<=20?'R':'◇')+'</text></g>'}
+if($('#fire').checked&&!k)for(let [,,a,b,type] of active){
+let x=pos(a,t),y=pos(b,t),d=Math.atan2(y[1]-x[1],y[0]-x[0]),l=Math.hypot(y[1]-x[1],y[0]-x[0])
+s+=type===0?'<path transform="translate('+x+') rotate('+d*180/Math.PI+')" d="M0 0L'+l+' -20v40Z" fill="#ffe16b88"/>':line(x,y,type===1?'#ff994f':'#4ff5c1',type===1?'':'4 5',3)
+}
+let occupied=ids.map(j=>[...pos(j,t),10]),tags=''
+for(let j of [sel,...ids.filter(j=>j!==sel)]){
+let [x,y]=pos(j,t),[a,b]=pos(j,t?t-1:1),rot=Math.atan2(y-b,x-a)*180/Math.PI+(t?0:180),c=C[+(j>=13)],size=cls(j)==='戰艦'?1.45:cls(j)==='驅逐艦'?.85:1.1
+s+='<g class="unit" onclick="choose('+j+')" transform="translate('+x+' '+y+')"><title>'+names[j]+'</title><circle r="13" fill="transparent" stroke="'+(j===sel?'white':'none')+'"/><path transform="rotate('+rot+') scale('+size+')" fill="'+c+'" stroke="'+c+'" d="'+(t>=stop[j]?'M-6 -6L6 6M-6 6L6 -6':'M10 0L-3 -4H-8V4H-3Z')+'"/></g>'
+if(!$('#labels').checked&&j!==sel)continue
+let r=names[j].length*7.7+4,u=x,v=y-19
+outer:for(let dist of [21,38,56,76,98,126,160,190])for(let theta of [-90,90,0,180,45,-45,135,-135]){
+let X=x+dist*Math.cos(theta*Math.PI/180),Y=y+dist*Math.sin(theta*Math.PI/180)
+if(X<r||X>1000-r||Y<12||Y>650||occupied.some(([i,o,z])=>Math.abs(X-i)<r+z&&Math.abs(Y-o)<20))continue
+u=X;v=Y;break outer}
+occupied.push([u,v,r]);s+=line([x,y],[u,v],c,'',.6)
+tags+='<text class="unit" onclick="choose('+j+')" x="'+u+'" y="'+(v+5)+'" text-anchor="middle" fill="'+c+'" stroke="#081c2b" stroke-width="5" paint-order="stroke" font-size="15">'+names[j]+'</text>'}
+svg.innerHTML=s+tags
+}
+$('#note').oninput=e=>notes[key()]=e.target.value
+$('#pick').onchange=e=>choose(+e.target.value)
+document.querySelectorAll('input[type=checkbox]').forEach(e=>e.onchange=draw)
+document.onkeydown=e=>{if(['SELECT','TEXTAREA','INPUT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')step(-5);if(e.key==='ArrowRight')step(5)}
+let sea=$('#sea')
+sea.onpointerdown=e=>{if(!e.target.closest('.unit')){drag=[e.clientX,e.clientY,cx,cy];sea.setPointerCapture(e.pointerId)}}
+sea.onpointermove=e=>{if(drag){let r=1000/scale/sea.clientWidth;cx=drag[2]-(e.clientX-drag[0])*r;cy=drag[3]-(e.clientY-drag[1])*r;draw()}}
+sea.onpointerup=sea.onpointercancel=()=>drag=null
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['鐵底灣推演筆記\n'+Object.entries(notes).map(([id,v])=>{let [n,m]=id.split('-');return stamp(m*5)+' '+['全景','美軍','日軍'][n]+'　'+v}).join('\n')],{type:'text/plain'}));a.download='推演筆記.txt';a.click()}
+draw()
+</script></html>
