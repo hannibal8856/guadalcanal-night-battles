@@ -1,0 +1,37 @@
+const sightData=night===1?[
+[4,7,'雷達',27100,312,'海倫娜第一群'],[4,7,'雷達',28000,310,'海倫娜第二群'],[4,7,'雷達',32000,310,'海倫娜第三群'],
+[15,7,'雷達',15000,324,'最近回波'],[20,3,'雷達',11000,287,'奧班農一群'],[20,3,'雷達',8500,318,'奧班農另一群'],
+[21,0,'目視',3000,null,'兩艘驅逐艦，約 01:40–41'],[22,16,'目視',0,null,'夕立見敵，未採用確切距離'],[23,13,'目視',-8000,null,'右舷 5°，四個黑影，距離估計不確定']
+]:[
+[0,9,'目視',0,null,'約 22:13 已見兩個艦影，距離未定'],[13,9,'識別',0,null,'報為兩艘重巡洋艦，艦種待核'],[42,9,'雨幕',0,null,'陣雨使目視接觸中斷'],[45,4,'雷達',19600,115,'首次雷達接觸，採 Lundgren 時序'],[50,10,'目視',0,null,'浦波重新取得接觸，艦種未明'],
+[61,5,'目視',18100,330,'首輪開火前後，月光下三個模糊艦影，時間約數'],[72,2,'目視',9000,null,'月光下見艦影，估為大型驅逐艦或輕巡'],[72,4,'雷達',9700,340,'CXAM 回波，非 SG'],[75,13,'目視',-4000,null,'右舷 25°，向旗艦報告'],[93,5,'照射',5000,null,'受探照燈照射時估距'],[97,6,'目視',-10000,125,'瞭望員見大型敵艦，附近已有炮火及照明'],[103,-1,'月落',0,null,'自然光減弱，探照燈與火光更顯眼'],[105,4,'開火',8400,8,'主炮射擊距離，並非首次發現距離'],[122,4,'雷達',13800,49,'另一群快速目標']]
+function jumpSight(i){let [m,j]=sightData[i];if(j>=0)sel=j;go(m)}
+function sightDraw(){
+let allowed=(j)=>j<0||!k||k===(j<(night===1?13:6)?1:2)
+let records=sightData.map((a,i)=>[...a,i]).filter(([m,j])=>allowed(j)&&m<=t).reverse()
+let data=records.filter(r=>r[3]),hot=data.find(r=>r[1]===sel)||data[0]
+let weather=night===1?'第一夜｜雨區過後仍昏暗。斯特雷特報告艦艇約 4,000 碼（3.66 公里），顯著地標達 15,000 碼。此值只代表該艦環境。':t<42?'第二夜｜月光下，艦影與背景的對比影響辨識。':t<50?'22:57 起｜局部陣雨遮蔽視線。雨幕不一定覆蓋全海域。':t<103?'月落前｜月光可映出遠方艦影，仍可能誤判數量與艦種。':'23:58 月落後｜Lundgren 估能見度由 9 miles 降至 3 miles。此為環境變化，並非每艘艦的視距。'
+let out='<b>索敵距離　／　'+stamp(t)+'</b><p>'+weather+'</p>'
+let keycolor={'雷達':'#6edcff','目視':'#ffd081','開火':'#ff9184','照射':'#dbc3ff','環境':'#afe4b4','參考':'#91aabd'}
+let km=v=>v<0?-v/1000:v*.0009144
+let bar=(n,v,type)=>'<div class="dist"><span>'+n+'</span><div><i style="width:'+km(v)*2.5+'%;background:'+keycolor[type]+'"></i></div><strong>'+km(v).toFixed(2)+'</strong></div>'
+out+='<div class="dist"><span>距離比較</span><div style="display:flex;justify-content:space-between">0<span>10</span><span>20</span><span>30</span>40</div><strong>公里</strong></div>'
+if(k!==2){
+out+=bar('SG 例・戰艦',40000,'參考')+bar('SG 例・驅逐艦',25000,'參考')
+if(night===1)out+=bar('環境・對艦',4000,'環境')
+}
+for(let [m,j,a,v,b,d,i] of [...data].sort((a,b)=>(b===hot)-(a===hot)))out+='<button class="rangeRow" onclick="jumpSight('+i+')" title="'+d+'">'+bar(stamp(m)+' '+names[j]+'・'+a,v,a)+'</button>'
+if(!data.length)out+='<p>目前沒有附距離的己方報告。</p>'
+out+='<small>灰藍為美軍《雷達操作手冊》SG 範例，非兩艘實艦的保證搜索半徑。天線高度、島影、目標大小與海況都會改變結果。點距離列回到報告時刻。</small>'
+let r=hot
+if(r){
+let [m,j,a,v,b,d]=r
+out+='<p><b>'+stamp(m)+' '+names[j]+'　'+a+'</b>　'+(v<0?-v+' 公尺':v.toLocaleString('en-US')+' 碼')+' · '+km(v).toFixed(2)+' 公里 · '+(km(v)/1.852).toFixed(2)+' 海里<br>'+d+'</p>'
+if(b!==null){
+let radius=km(v)*3.5,x=155+radius*Math.sin(b*Math.PI/180),y=145-radius*Math.cos(b*Math.PI/180)
+out+='<svg viewBox="0 0 410 300"><g stroke="#3a5970" fill="none">'+[35,70,105,140].map(q=>'<circle cx="155" cy="145" r="'+q+'"/>').join('')+'<path d="M15 145H295M155 5V285"/></g><g font-size="14" fill="#ccdfeb"><text x="161" y="20">北</text><text x="305" y="64">真方位 '+b+'°</text><text x="305" y="89">每圈 10 km</text><text x="305" y="141">● '+names[j]+'</text><text x="305" y="166">◆ '+a+'</text><text x="305" y="212">報告快照</text></g><path d="M155 145L'+x+' '+y+'" stroke="'+keycolor[a]+'" stroke-width="2"/><circle cx="155" cy="145" r="4" fill="white"/><path transform="translate('+x+' '+y+')" d="M0 -6L6 0 0 6 -6 0Z" fill="'+keycolor[a]+'"/></svg>'
+}else out+='<small>未取得可靠真方位，僅比較距離。右舷角相對艦艏。</small>'
+}
+out+='<details open><summary>已收到的報告　'+records.length+' 筆</summary>'+records.map(([m,j,a,v,b,d,i])=>'<button class="report" onclick="jumpSight('+i+')">'+stamp(m)+'　'+(j<0?'天候':names[j])+' · '+a+'　'+d+(v?'　'+km(v).toFixed(2)+' km':'')+(b===null?'':'　'+b+'°')+'</button>').join('')+'</details>'
+$('#ranges').innerHTML=out
+}

@@ -1,0 +1,313 @@
+{
+  "id": "USS_BB56_194211",
+  "ship": "USS Washington",
+  "class": "North Carolina",
+  "date": "1942-11-14/15",
+  "scope": "第二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。",
+  "hull": {
+    "sources": [
+      1,
+      2
+    ],
+    "length_m": 222.1,
+    "waterline_m": 217.8,
+    "beam_m": 33,
+    "standard_long_t": 35000,
+    "battle_displacement_t": null,
+    "battle_draft_m": null,
+    "listed_draft_ft": 38,
+    "listed_complement": 1880
+  },
+  "power": {
+    "sources": [
+      1,
+      2,
+      5
+    ],
+    "boilers": 8,
+    "turbine_sets": 4,
+    "shafts": 4,
+    "shp": 121000,
+    "listed_kn": 27,
+    "class_max_kn": 28,
+    "machinery_rooms": 4,
+    "boilers_per_room": 2,
+    "turbines_per_room": 1,
+    "shaft_assignment": null
+  },
+  "maneuver": {
+    "sources": [
+      6,
+      7
+    ],
+    "rudders": 2,
+    "class_estimate": {
+      "kn": 14.5,
+      "tactical_diameter_yd": 575,
+      "diameter_m": 525.78
+    },
+    "ship_trial_high_speed_diameter_m": null,
+    "hard_over_s": null,
+    "turn_rate_deg_s": null
+  },
+  "main": {
+    "sources": [
+      1,
+      3
+    ],
+    "gun": "Mk 6",
+    "caliber_mm": 406.4,
+    "length_calibers": 45,
+    "barrels_per_turret": 3,
+    "turrets": [
+      {
+        "id": "I",
+        "axis_deg": 0,
+        "min_deg": -2
+      },
+      {
+        "id": "II",
+        "axis_deg": 0,
+        "min_deg": 0
+      },
+      {
+        "id": "III",
+        "axis_deg": 180,
+        "min_deg": -2
+      }
+    ],
+    "max_deg": 45,
+    "train_each_side_deg": 150,
+    "rotation_deg_s": 4,
+    "elevation_deg_s": 12,
+    "reload_elevation_deg": 5,
+    "nominal_rpm": 2,
+    "actual_safe_arcs": null,
+    "ap": {
+      "projectile": "Mk 8",
+      "mass_lb": 2700,
+      "muzzle_m_s": 701,
+      "table_columns": [
+        "range_yd",
+        "elevation_deg",
+        "flight_s",
+        "impact_m_s"
+      ],
+      "table": [
+        [
+          5000,
+          2.79,
+          6.83,
+          637
+        ],
+        [
+          10000,
+          5.99,
+          14.45,
+          579
+        ],
+        [
+          15000,
+          9.73,
+          22.94,
+          528
+        ],
+        [
+          20000,
+          14.16,
+          32.55,
+          489
+        ],
+        [
+          35000,
+          36.18,
+          74.42,
+          466
+        ],
+        [
+          40180,
+          45,
+          95.4,
+          467
+        ]
+      ]
+    }
+  },
+  "secondary": {
+    "sources": [
+      2,
+      4
+    ],
+    "gun": "Mk 12",
+    "mount": "Mk 28 Mod 0",
+    "caliber_mm": 127,
+    "length_calibers": 38,
+    "twin_mounts_per_side": 5,
+    "train_each_side_approx_deg": 80,
+    "actual_safe_arcs": null,
+    "rotation_deg_s": 25,
+    "elevation_deg_s": 15,
+    "elevation_limits_deg": [
+      -15,
+      85
+    ],
+    "rpm_per_barrel": [
+      15,
+      22
+    ],
+    "sample_range_yd": 14000,
+    "sample_flight_s": 35.81,
+    "max_range_m": null
+  },
+  "aa": {
+    "sources": [
+      1,
+      9,
+      11,
+      15,
+      16
+    ],
+    "quad_28mm": 4,
+    "single_20mm_provisional": 40,
+    "confirmed_20mm_count": null,
+    "bofors_40mm": 0
+  },
+  "torpedoes": {
+    "tubes": 0,
+    "rounds": 0,
+    "range_m": null,
+    "sources": [
+      1,
+      2
+    ]
+  },
+  "armor_mm": {
+    "sources": [
+      2,
+      14
+    ],
+    "belt_top": 305,
+    "belt_lower_edge": 168,
+    "belt_inclination_deg": 15,
+    "belt_backing_sts": 19,
+    "upper_deck": 37,
+    "main_deck": [
+      127,
+      140
+    ],
+    "splinter_deck": [
+      16,
+      19
+    ],
+    "barbette": [
+      292,
+      406
+    ],
+    "turret": {
+      "face": 406,
+      "side": 249,
+      "rear": 300,
+      "roof": 178
+    },
+    "secondary": 51,
+    "conning_tower_sides": [
+      373,
+      406
+    ],
+    "transverse_bulkhead_candidates": [
+      279,
+      282
+    ]
+  },
+  "subdivision": {
+    "sources": [
+      5,
+      14
+    ],
+    "side_protection_layers_class": 5,
+    "exact_compartment_count": null,
+    "watertight_connections": null
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "美國海軍 DANFS・華盛頓號",
+      "url": "https://www.history.navy.mil/content/history/nhhc/research/histories/ship-histories/danfs/w/washington-viii.html"
+    },
+    {
+      "id": 2,
+      "title": "Navypedia・北卡羅來納級",
+      "url": "https://www.navypedia.org/ships/usa/us_bb_ncarolina.htm"
+    },
+    {
+      "id": 3,
+      "title": "NavWeaps・16 吋 Mk 6",
+      "url": "https://www.navweaps.com/Weapons/WNUS_16-45_mk6.php"
+    },
+    {
+      "id": 4,
+      "title": "NavWeaps・5 吋 Mk 12",
+      "url": "https://www.navweaps.com/Weapons/WNUS_5-38_mk12.php"
+    },
+    {
+      "id": 5,
+      "title": "美國國家公園署・BB-55 機艙",
+      "url": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/82004893_text#page=2"
+    },
+    {
+      "id": 6,
+      "title": "Chuck Hawks・艦級迴轉資料",
+      "url": "https://chuckhawks.com/treaty_battleships.htm"
+    },
+    {
+      "id": 7,
+      "title": "美國國會圖書館・雙舵研究引述 BB-56 試驗",
+      "url": "https://tile.loc.gov/storage-services/service/gdc/gdcosrdmicrofilmpublic/2020666451/2020666451.pdf#page=5"
+    },
+    {
+      "id": 8,
+      "title": "華盛頓號戰鬥報告轉錄",
+      "url": "https://scottdavis61.com/bb56.htm"
+    },
+    {
+      "id": 9,
+      "title": "19-N-34623 船艉與彈射器",
+      "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34623.html"
+    },
+    {
+      "id": 10,
+      "title": "19-N-33803 全艦與水上機",
+      "url": "https://www.history.navy.mil/our-collections/photography/us-navy-ships/battleships/washington-bb-56/19-N-33803.html"
+    },
+    {
+      "id": 11,
+      "title": "19-N-34627 右後舷 20 mm 炮廊",
+      "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34627.html"
+    },
+    {
+      "id": 12,
+      "title": "19-N-34624 後部上層建築",
+      "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34624.html"
+    },
+    {
+      "id": 13,
+      "title": "19-N-33801 全艦輪廓",
+      "url": "https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-33000/19-N-33801.html"
+    },
+    {
+      "id": 14,
+      "title": "Naval Encyclopedia・水下防護",
+      "url": "https://naval-encyclopedia.com/ww2/us/north-carolina-class-battleships.php"
+    },
+    {
+      "id": 15,
+      "title": "NavWeaps・1.1 吋炮",
+      "url": "https://www.navweaps.com/Weapons/WNUS_1-1-75_mk1.php"
+    },
+    {
+      "id": 16,
+      "title": "華盛頓號改裝年表（二手彙編）",
+      "url": "https://en.wikipedia.org/wiki/USS_Washington_%28BB-56%29"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鐵底灣｜夜戰遊戲研究與第一階段驗收</title>
+<style>*{box-sizing:border-box}body{max-width:960px;margin:auto;background:#091b26;color:#e2edf3;padding:4vw;font:17px/1.8 system-ui,sans-serif}a,small{color:#88d6df}h1,h2{line-height:1.35}h2{border-top:1px solid #365261;padding-top:22px;margin-top:36px}article,blockquote{margin:16px 0;padding:18px;background:#102e3c;border-radius:10px}button{font:inherit;padding:8px 15px;background:#ffda89;border:0;border-radius:5px;cursor:pointer;margin:4px}b,summary{color:#ffda89}summary{cursor:pointer}li{margin:9px 0}label{display:block;margin:10px 0}svg{width:100%;max-height:280px}p{margin:8px 0}</style>
+<small>遊戲設計研究　／　01　所羅門群島</small><h1>鐵底灣：你看見的是哪一艘艦？</h1>
+<p>沿用兩晚的史料，另建獨立 Godot 專案。先讓玩家體驗一次情報不全的指揮決策，再擴充炮術、損管和戰役。</p>
+<h2>先試一個決策</h2><small>原創互動示例 · 取材自第二夜 · 位置、延遲與分支為設計示例，非史實紀錄</small>
+<article><b id="clock"></b><svg viewBox="0 0 440 240" id="map"></svg><p id="report"></p><div id="choices"></div><p id="result"></p></article>
+<h2>原作畫面索引</h2>
+<p>主參考為 SSI 於 1994 年推出的《Great Naval Battles Vol. II: Guadalcanal 1942–43》。以下為外部來源，需連網查看。DOS 和 PC-98 的畫面分開比較。</p>
+<ol>
+<li><a href="https://www.mocagh.org/ssi/ssi-winter93catalog.pdf#page=4">SSI 型錄第 4 頁</a>　先看艦橋、海域圖、俯視艦體三種尺度。記下切換時仍需常駐的資訊。</li>
+<li><a href="https://www.mobygames.com/game/5268/great-naval-battles-vol-ii-guadalcanal-1942-43/screenshots/dos/">DOS 版圖集</a>　從艦橋看航行指令，再比較主炮與副炮操作台。</li>
+<li><a href="https://www.mobygames.com/game/5268/great-naval-battles-vol-ii-guadalcanal-1942-43/screenshots/dos/270814/">魚雷操作台</a>　研究當玩家只知道目標的大概航向，如何顯示不確定性。</li>
+<li><a href="https://www.mobygames.com/game/5268/great-naval-battles-vol-ii-guadalcanal-1942-43/screenshots/dos/270816/">損害管制畫面</a>　比較設備所在位置與功能損失的關係。</li>
+<li><a href="https://www.mobygames.com/game/5268/great-naval-battles-vol-ii-guadalcanal-1942-43/screenshots/pc98/">PC-98 版圖集</a>　另看炮塔視野、艦艇資料及航空攻擊安排。</li>
+<li><a href="https://www.youtube.com/watch?v=AeQWzhr8ebw">DOS 操作影片</a>　／　<a href="https://www.youtube.com/watch?v=SAiLUoTHx80">IE Magazine 影評</a>　供動態操作參考，未逐段核對影片。</li></ol>
+<h2>可以核實的 GNB II 規則</h2>
+<p>依<a href="https://www.cgwmuseum.org/galleries/issues/cgw_120.pdf#page=116">《Computer Gaming World》第 120 期評測</a>與<a href="https://www.cgwmuseum.org/galleries/issues/cgw_120.pdf#page=118">操作細節</a>整理。未取得完整規則手冊，以下不推定原作的命中、雷達或 AI 公式。</p>
+<ul><li><b>指揮分工</b>　特遣艦隊、艦橋、主炮、副炮、魚雷、航空、損管、瞭望共八類崗位。可依設備及需求選擇手控或交由電腦執行。</li>
+<li><b>主炮</b>　選試射、寬幅、一般或密集齊射，配合照明彈、高爆彈或穿甲彈，也可切到個別炮塔瞄準。</li>
+<li><b>損管</b>　艦艇分層分格，設備會被破壞。火災與進水會擴散，玩家可分派人員、排水或反向注水。</li>
+<li><b>航空</b>　搜索前需在各航空基地或搭載飛機的軍艦整備。第一版暫不納入。</li></ul>
+<p><a href="https://store.steampowered.com/app/2702080/">合集介紹</a>與早期型錄都列五場戰術戰、三場航母戰，但戰役數分別寫兩場和一場，保留版本差異。</p>
+<h2>我們的規則 · 戰爭迷霧</h2>
+<ol><li><b>各艦獨立觀測。</b> 雷達可以回報距離和方位，瞭望可以描述輪廓、燈光與艦數。首次接觸只給代號。島嶼遮蔽、雨區、背景亮度及設備損壞分別影響觀測。不能把兩國設成固定視距。</li>
+<li><b>報告需要傳遞。</b> 顯示觀測者、觀測時間、收報時間、真方位或相對方位、估距與判型依據。艦橋可以收到兩份矛盾的報告。友軍失聯也保留最後通報位置。</li>
+<li><b>失聯有代價。</b> 保留末見點與時間。若有兩筆以上可靠觀測，可選擇顯示推測航向。誤差區隨失聯時間擴大，絕不以敵艦真實航跡修正。</li>
+<li><b>照明是雙向的。</b> 照亮目標可能幫助辨識，也會讓能看見光源的敵艦取得新線索。炮口焰只短暫暴露方向，不能揭露整隊。</li>
+<li><b>雙方 AI 同樣受限。</b> 電腦只能根據己方可得的報告下令。命中、沉沒和戰果須等待觀測或戰後核對。</li>
+<li><b>勝負看任務。</b> 美方保護機場，日方爭取炮擊窗口並保存兵力。猶豫可能錯失時機，過早射擊可能暴露自己或誤擊友艦。</li></ol>
+<h2>第一階段 · 旗艦上的九分鐘</h2>
+<p>建議以<a href="https://hannibal8856.github.io/guadalcanal-night-battles/night2.html">第二夜</a>主鐘 23:54 至 00:03 為情境起點。玩家指揮華盛頓號，南達科他、霧島、愛宕與高雄為主要互動艦。以可暫停的即時制試作。只做一張俯視海圖、一欄情報、一組命令，先驗收辨識、照明與開火的取捨。</p>
+<p>現有網頁的插值座標缺少比例尺。新專案用公尺、秒與真方位儲存位置，另設固定歷史回放與可改變結果的推演。史實用於校對，不能把歷史開火時間寫成每局必發生的命令。參照<a href="https://www.navweaps.com/index_lundgren/bbActionGuadalcanal.php">雙方交戰紀錄</a>。</p>
+<article><b>Godot 獨立專案 · 人工驗收清單</b>
+<label><input type=checkbox> 未確認前，地圖、滑鼠提示、名單與訊息都不洩漏敵艦名稱。</label>
+<label><input type=checkbox> 同一亂數種子下，改動未被觀測到的敵艦航向，玩家畫面保持一致直到新情報抵達。</label>
+<label><input type=checkbox> 友軍失聯時，能辨別友軍末位與敵我不明接觸。</label>
+<label><input type=checkbox> 提早照明與保持隱蔽各跑一次，能在戰後明白情報差異。</label>
+<label><input type=checkbox> 暫停凍結通報與戰場時鐘。結束後能對照真實位置、當時所見及命令。</label>
+<label><input type=checkbox> 自動測試後啟動視窗，記錄幀率，供本人試玩驗收，再進下一階段。</label></article>
+<p>第二階段再做<a href="https://hannibal8856.github.io/guadalcanal-night-battles/night1.html">第一夜</a>的跨艦雷達回報及混戰；後續擴充日方指揮、分區損管與戰役補給。現有歷史網站保持獨立。</p>
+<script>
+const el=id=>document.getElementById(id)
+function show(n){
+let end=n>1
+el('clock').textContent=['23:54　第一筆回波','23:58　友艦未回報','戰後核對 · 提早開火','戰後核對 · 等候辨識','戰後核對 · 先行照明'][n]
+el('map').innerHTML='<g stroke="#36596e" fill="none">'+[45,90,135].map(r=>'<circle cx="210" cy="176" r="'+r+'"/>').join('')+'</g><g fill="#8cdeec"><path d="M210 162l-8 25h16Z"/><text x="224" y="192">本艦</text></g><ellipse cx="231" cy="65" rx="'+(n===1?55:28)+'" ry="23" fill="#ffd57c22" stroke="#ffd57c" stroke-dasharray="5 4"/><text x="230" y="70" text-anchor="middle" fill="#ffdc8b">A</text><text x="40" y="94" fill="#a4c8df">◇ 友艦末位</text>'+(end?'<text x="247" y="39" fill="#ff9f90">霧島 ●</text><text x="64" y="145" fill="#8cdeec">南達科他 ●</text>':'')
+el('report').textContent=['雷達發現大型回波 A。友艦未更新位置。你願意根據這份報告開火嗎？','月光漸弱。A 只有舊回報，虛線圈擴大。你要如何取得新線索？','A 確為霧島。你在排除友艦前開火，炮焰讓敵方瞭望員取得方位。猜對目標仍有代價。','敵探照燈照出南達科他。你排除了友艦，代價是讓它先承受炮火。','你主動照明，提早辨明艦型。對方也發現了光源，改變了搜索方向。'][n]
+el('choices').innerHTML=(end?[[0,'重新判斷']]:n?[[3,'等待光源'],[4,'主動照明']]:[[1,'暫緩並追蹤'],[2,'立即開火']]).map(([m,x])=>'<button onclick="show('+m+')">'+x+'</button>').join('')
+}show(0)
+</script></html>

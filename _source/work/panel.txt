@@ -1,0 +1,7 @@
+const row=story.filter(e=>+e[0]<=t).at(-1)
+$('#phase').textContent=['戰後重建','美軍各艦情報','日軍各艦情報'][k]+'　'+(t<105?'14':'15')+' 日 '+stamp(t)+'　｜　艦錄 '+(t<45?'14':'15')+' 日 '+stamp(t+60)
+$('#head').textContent=t<45?'薩沃島兩側的搜索線':t<75?'雷達接觸與前衛交火':t<93?'前衛瓦解與通信中斷':t<105?'辨認大型艦影':t<113?'午夜的七分鐘':t<135?'追蹤與脫離':'戰鬥尾聲'
+$('#info').textContent=stamp(+row[0])+'　'+row[k+1]
+$('#log').textContent=look.map(e=>e[5]).concat(k?[]:active.map(e=>e[5])).join('\n')
+$('#duel').innerHTML=t>=105&&t<=113&&k!==2?'<b>00:00 開火瞬間　／　固定方位圖</b><svg viewBox="0 0 320 156"><path d="M50 132V15 M50 132L65.46 22" stroke="#ffa660" fill="none" stroke-dasharray="4 3"/><circle cx="50" cy="132" r="6" fill="#69d9ff"/><circle cx="65.46" cy="22" r="6" fill="#ff9584"/><g font-size="14" fill="white"><text x="18" y="20">北</text><text x="80" y="27">'+(k?'敵戰艦':'霧島')+'</text><text x="80" y="135">華盛頓</text><text x="86" y="65">真方位 008°</text><text x="86" y="87">8,400 碼 ≈ 7.68 公里</text></g></svg><p>'+ (t<108?'第一段射擊':t===108?'停火觀察':t<112?'第二段射擊':'停止射擊　39 ＋ 36 ＝ 75 發')+'</p>':''
+$('#q').textContent=t<45?'目前有哪些識別依據？另一路是否仍可能有敵艦？':t<75?'雷達回波與目視回報是否指向同一批艦艇？':t<93?'如何重建友艦相對位置？哪些戰果可能重複？':t<105?'有何證據能排除大型目標是友艦？':t<113?'照射中的艦影與炮火來源是否一致？':'失去接觸能否證明目標已沉沒？'
