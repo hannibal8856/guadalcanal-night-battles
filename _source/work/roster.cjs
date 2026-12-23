@@ -43,5 +43,5 @@ for(let s of `華盛頓 BB-56 0 2
 天津風 Amatsukaze 20 1
 雪風 Yukikaze 20 1
 照月 Teruzuki 21 12`.split('\n')){
-let [name,id,c,t]=s.split(' '),a=t.includes('1'),b=t.includes('2');n1+=a;n2+=b;r.push([name,id,c<12?'美':'日',classes[c],a?'是':'否',b?'是':'否',{'BB-56':'補充二稿','Kirishima':'初稿完成','BB-57':'初稿完成'}[id]||'待逐艦查證',urls[c]].join(','))}
+let [name,id,c,t]=s.split(' '),a=t.includes('1'),b=t.includes('2');n1+=a;n2+=b;r.push([name,id,c<12?'美':'日',classes[c],a?'是':'否',b?'是':'否',{'BB-56':'補充二稿','Kirishima':'初稿完成','BB-57':'初稿完成','Atago':'初稿完成'}[id]||'待逐艦查證',urls[c]].join(','))}
 console.log(r.length-1,n1,n2);require('fs').writeFileSync('outputs/Guadalcanal-roster.csv','\ufeff'+r.join('\r\n'))
