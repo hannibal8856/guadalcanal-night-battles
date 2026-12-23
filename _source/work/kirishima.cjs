@@ -1,6 +1,6 @@
 // 霧島 1942 年 11 月艦艇檔案產生器。輸出 outputs/Kirishima-1942.json 與 .html。
 // 層級：本艦＝霧島本身紀錄；同級＝金剛級資料；推定＝研究者推論；遊戲＝遊戲假設。
-const fs=require('fs')
+const fs=require('fs'),prof=require('./profile/render.cjs')
 const src=[
 ['NavWeaps・36 cm/45 四一式','https://www.navweaps.com/Weapons/WNJAP_14-45_t41.php'],
 ['CombinedFleet・霧島 TROM','https://www.combinedfleet.com/Kirishima.htm'],
@@ -68,14 +68,8 @@ let html=`<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=vie
 <p>金剛級四號艦。兩夜均參戰，第二夜為近藤信竹中將射擊隊主力，遭華盛頓號擊傷後自沉。標籤：${tag('本艦')} 霧島本身紀錄、${tag('同級')} 金剛級資料、${tag('推定')} 研究推論。${d.config}</p>
 <article>標準排水量 <b>31,980 t</b>　滿載 <b>39,141 t</b>　全長 <b>222.65 m</b>　寬 <b>31.02 m</b>（含突出部）　設計航速 <b>29.8 節</b> ${tag('本艦')}<br>吃水 9.72 或 10.29 m、編制 1,303 或 1,318 人，來源不一，並列保留。當晚實際載重與在艦人數待考。${ref(5,6,7)}</article>
 <h2 id="shape">01　外型與建模依據</h2>
-<article><svg viewBox="0 0 940 210"><g fill="#a68a8c" stroke="#e5cfcf" stroke-width="1.5">
-<path d="M32 138L180 146H894L872 177H84Z"/><path d="M250 146V118H330V100H640V122H720V146Z"/>
-<path d="M300 112V60H318V30H352V12H366V30H378V60H392V112Z M440 104V58H478V104Z M520 104V66H556V104Z"/>
-<path d="M150 146V126H210L222 146Z M226 118V98H284V118Z M590 122V104H646V122Z M738 146V126H796L808 146Z"/>
-<path stroke-width="6" d="M160 134L90 126M234 106L166 98M640 112L708 104M786 134L852 126"/><path fill="none" d="M358 12V2M740 120V70M690 118L760 112"/>
-${[400,486,620,668].map((x,i)=>'<rect x="'+x+'" y="'+(124+i%2*6)+'" width="24" height="12"/>').join('')}</g>
-<path d="M18 177H920" stroke="#e8968a"/><g fill="#f1e0dd" font-size="17"><text x="112" y="78">1、2 號塔 · 背負式</text><text x="300" y="8">塔式艦橋</text><text x="560" y="88">3 號塔</text><text x="742" y="90">4 號塔</text><text x="369" y="202">左舷示意　艦艏朝左</text></g></svg>
-依改裝後配置重繪，垂直比例放大，不提供肋位。建模重點：高聳的塔式艦橋、兩根煙囪、煙囪後方的 3 號塔、3 號塔後方的彈射器、舷側一列 15.2 cm 炮郭與防雷突出部。炮塔配置為 ${tag('推定')}，依射界分類與「彈射器位於 3 號塔後方」的記載推得。${ref(1,8)}</article>
+<article>${prof.svg('Kirishima')}
+側影依英文維基首圖（第二次改裝後停泊照，日期未核）描繪。背景為山景，山脊以上自動取樣，以下依放大網格人工判讀後點陣化。照片早於 1942 年防空改裝，細部機銃不在輪廓內；高度誤差估計 ±15%。炮塔配置：1、2 號塔背負式在前，3 號塔在 2 號煙囪後方、炮口朝後，4 號塔在艉部 ${tag('推定')}，與照片一致。${ref(1,8)}　完整方法見 <a href="profiles.html">艦艇側影集</a>。</article></article>
 <h2 id="battery">02　主炮水平迴旋檢視</h2>
 <article><p>艦艏 000°，右舷 090°，艦艉 180°。拖曳改變相對方位。<b>綠色表示落在名義機械範圍，灰色表示超界。</b>${tag('同級')}</p>
 <svg viewBox="0 0 850 330"><g transform="translate(177 160)"><circle r="126" fill="#1d0f12" stroke="#93605d"/><path d="M0 -123V123M-123 0H123" stroke="#5a3a3c"/><path d="M0 -96Q20 -60 15 64Q10 96 0 96Q-10 96 -15 64Q-20 -60 0 -96" fill="#8e7375"/><g id="aim"></g><g font-size="16" fill="white"><text x="-16" y="-133">000°</text><text x="132" y="5">090°</text><text x="-16" y="149">180°</text><text x="-176" y="5">270°</text></g></g><g id="arcs" transform="translate(400 30)"></g></svg>

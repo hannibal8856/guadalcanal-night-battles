@@ -1,4 +1,4 @@
-const fs=require('fs')
+const fs=require('fs'),prof=require('./profile/render.cjs')
 const urls=["https://www.history.navy.mil/content/history/nhhc/research/histories/ship-histories/danfs/w/washington-viii.html","https://www.navypedia.org/ships/usa/us_bb_ncarolina.htm","https://www.navweaps.com/Weapons/WNUS_16-45_mk6.php","https://www.navweaps.com/Weapons/WNUS_5-38_mk12.php","https://npgallery.nps.gov/NRHP/GetAsset/NHLS/82004893_text#page=2","https://chuckhawks.com/treaty_battleships.htm","https://tile.loc.gov/storage-services/service/gdc/gdcosrdmicrofilmpublic/2020666451/2020666451.pdf#page=5","https://scottdavis61.com/bb56.htm","https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34623.html","https://www.history.navy.mil/our-collections/photography/us-navy-ships/battleships/washington-bb-56/19-N-33803.html","https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34627.html","https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-34000/19-N-34624.html","https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/19-N-33000/19-N-33801.html","https://naval-encyclopedia.com/ww2/us/north-carolina-class-battleships.php","https://www.navweaps.com/Weapons/WNUS_1-1-75_mk1.php","https://en.wikipedia.org/wiki/USS_Washington_%28BB-56%29","https://en.wikipedia.org/wiki/North_Carolina-class_battleship","https://www.historyofwar.org/articles/weapons_north_carolina_class_battleships.html","https://de.wikipedia.org/wiki/North-Carolina-Klasse","https://ja.wikipedia.org/wiki/%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%AB%E3%83%AD%E3%83%A9%E3%82%A4%E3%83%8A%E7%B4%9A%E6%88%A6%E8%89%A6","https://en.wikipedia.org/wiki/Talk:USS_Washington_(BB-56)"]
 const sources='美國海軍 DANFS・華盛頓號|Navypedia・北卡羅來納級|NavWeaps・16 吋 Mk 6|NavWeaps・5 吋 Mk 12|美國國家公園署・BB-55 機艙|Chuck Hawks・艦級迴轉資料|美國國會圖書館・雙舵研究引述 BB-56 試驗|華盛頓號戰鬥報告轉錄|19-N-34623 船艉與彈射器|19-N-33803 全艦與水上機|19-N-34627 右後舷 20 mm 炮廊|19-N-34624 後部上層建築|19-N-33801 全艦輪廓|Naval Encyclopedia・水下防護|NavWeaps・1.1 吋炮|華盛頓號改裝年表（二手彙編）|英文維基・北卡羅來納級（轉引 Friedman、Garzke & Dulin）|History of War・北卡羅來納級|德文維基・北卡羅來納級|日文維基・ノースカロライナ級戦艦|英文維基討論頁・BB-56 前甲板 20 mm 疑義'.split('|').map((title,i)=>({id:i+1,title,url:urls[i]}))
 const d={id:'USS_BB56_194211',ship:'USS Washington',class:'North Carolina',date:'1942-11-14/15',scope:'第二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。',hull:{sources:[1,2],level:'本艦',length_m:222.1,waterline_m:217.8,beam_m:33,standard_long_t:35000,battle_displacement_t:null,battle_draft_m:null,listed_draft_ft:38,listed_complement:1880},
@@ -23,14 +23,8 @@ let html=`<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=vie
 <p>北卡羅來納級二號艦 · BB-56 · 威利斯・李少將旗艦。資料層級分為本艦紀錄、艦級設計與遊戲示意。日期以瓜島海戰為準。</p>
 <article>標準排水量 <b>35,000 長噸</b>　全長 <b>222.1 m</b>　水線長 <b>217.8 m</b>　寬 <b>33.0 m</b>　艦史列速 <b>27 節</b><br>艦史另列吃水 38 呎（約 11.58 m）、編制 1,880 人。當晚載重、實際吃水及在艦人數待考。${ref(1,2)}</article>
 <h2 id="shape">01　外型與建模依據</h2>
-<article><svg viewBox="0 0 940 210"><g fill="#809caa" stroke="#c3dce3" stroke-width="1.5">
-<path d="M36 136L194 145H890L869 176H88Z"/><path d="M272 145V116H348V87H421V111H635V128H707V145Z"/>
-<path d="M330 108V64H343V42H383V65H399V108Z M351 42V23H373V42Z M450 112V58H483V112Z M536 112V67H568V112Z M581 112V76H622V112Z"/>
-<path d="M159 145V125H220L233 145Z M254 117V95H310V117Z M719 145V124H776L789 145Z"/>
-<path stroke-width="6" d="M171 133L89 123M266 101L185 91M765 130L842 120"/><path fill="none" d="M361 24V5M593 77V27L617 78M444 39L584 58M361 14L593 30M820 144L878 133"/>
-${[368,417,465,514,562].map((x,i)=>'<rect x="'+x+'" y="'+(i%2?117:128)+'" width="32" height="15"/>').join('')}</g>
-<path d="M18 176H920" stroke="#6ec8e9"/><g fill="#d5e2e9" font-size="17"><text x="108" y="73">前二塔 · 背負式</text><text x="461" y="25">雙煙囪</text><text x="696" y="91">後一塔</text><text x="369" y="201">左舷示意　艦艏朝左</text></g></svg>
-輪廓由配置資料重繪，垂直比例放大。建模時先定位高聳的艦橋射控塔、雙煙囪、艉部航空甲板，再對照片校正桅杆與防空炮廊。圖形不提供肋位座標。</article>
+<article>${prof.svg('BB56')}
+側影依美國海軍歷史與遺產司令部（NHHC）照片描繪：天空背景下以灰階自動分割，射控塔頂淺色塗裝處局部調整，刪除照片刮痕。照片非正橫拍攝，高度誤差估計 ±15%，艦艏偏高；只作外型與遮蔽判讀，不提供肋位座標。完整方法見 <a href="profiles.html">艦艇側影集</a>。</article></article>
 <p>美國海軍照片，1942 年 8 月 21 日　${link(10)}　${link(13)}</p><p>8 月 18 日　${link(9)}　${link(11)}　${link(12)}</p>
 <p>艦艉兩具彈射器，艦史列 3 架 OS2U-3，不能據此確定夜戰當晚搭載數量。避免混用 1943 年換裝後照片。${ref(1,2,16)}</p>
 <h2 id="battery">02　主炮水平迴旋檢視</h2>

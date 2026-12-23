@@ -1,0 +1,651 @@
+{
+  "id": "USS_BB57_194211",
+  "ship": "USS South Dakota",
+  "class": "South Dakota (1939)",
+  "date": "1942-11-14/15",
+  "scope": "第二次瓜島夜戰。null 表示未知或不適用，並非零。方位自艦艏順時針量起。level：本艦、同級、推定。",
+  "time_basis": "戰損報告、Lundgren、海軍情報局戰鬥紀要比本專案主鐘快 1 小時：Lundgren 所記 0100 華盛頓號向霧島開火、0058 月落，即主鐘 00:00、23:58。main_clock 欄為減 1 小時換算。英文維基、Warfare History Network、漢普頓錨地博物館使用主鐘。",
+  "pre_battle": {
+    "sources": [
+      2,
+      3
+    ],
+    "level": "本艦",
+    "events": [
+      "1942-09-06 於東加塔布 Lahai 水道觸未標示礁石，約 150 呎船殼受損，由 Vestal 號臨時修補",
+      "09-23–28 修理（推定珍珠港），同期防空武裝更換",
+      "10-26 聖塔克魯茲海戰：炸彈命中 1 號塔頂未貫穿；破片傷及 2 號塔炮管（維基作中、左炮，作戰經驗作中、右炮）",
+      "10-30 與馬漢號碰撞，11-01–06 於努美阿修理"
+    ]
+  },
+  "hull": {
+    "sources": [
+      1,
+      3,
+      4
+    ],
+    "level": "本艦",
+    "length_m": 207.4,
+    "waterline_m": 203,
+    "waterline_level": "同級",
+    "beam_m": 32.97,
+    "standard_design_t": 35000,
+    "conflicts": [
+      "平均吃水：8.69 m（28 呎 6 吋，戰損報告，標準排水量）／10.69 m（維基）／10.65 m（艦級正文，滿載）／11.02 m（艦級資訊框）",
+      "排水量：標準 37,970 短噸、滿載 44,519 t（維基、History of War）；艦級另列設計 35,412、1942 年 37,682（印第安納號數字）；作戰經驗列晚期 46,200"
+    ],
+    "complement": {
+      "peacetime": 1793,
+      "wartime_approx": 2500,
+      "flag_staff": null
+    },
+    "flagship": "作為艦隊旗艦建造：司令塔多一層，5 吋雙聯少兩座"
+  },
+  "power": {
+    "sources": [
+      2,
+      4
+    ],
+    "level": "同級",
+    "boilers": 8,
+    "boiler_type": "Babcock & Wilcox 三鼓式，600 psi，850 °F",
+    "turbine_sets": 4,
+    "turbine_maker": "GE",
+    "shafts": 4,
+    "outboard_shafts_in_skegs": true,
+    "shp": 130000,
+    "overload_shp": 135000,
+    "design_kn": 27.5,
+    "listed_kn_alt": 27.8,
+    "trial_kn": null,
+    "electric": {
+      "turbo_generators": 7,
+      "tg_kw": 1000,
+      "diesel_generators": 2,
+      "diesel_kw": 200
+    },
+    "engine_rooms": null,
+    "shaft_assignment": null,
+    "note": "北卡羅來納級內軸在雙尾鰭內，南達科他級為外軸在尾鰭內，不可互換。唯一試航數字為阿拉巴馬號 1945 年 27.08 節（42,740 t）。"
+  },
+  "maneuver": {
+    "sources": [],
+    "level": null,
+    "rudders": null,
+    "tactical_diameter_m": null,
+    "hard_over_s": null,
+    "turn_rate_deg_s": null
+  },
+  "main": {
+    "sources": [
+      3,
+      5
+    ],
+    "level": "同級",
+    "gun": "Mk 6",
+    "caliber_mm": 406.4,
+    "length_calibers": 45,
+    "barrels_per_turret": 3,
+    "turrets": [
+      {
+        "id": "I",
+        "axis_deg": 0,
+        "min_deg": -2
+      },
+      {
+        "id": "II",
+        "axis_deg": 0,
+        "min_deg": 0,
+        "night_usable_guns": 1,
+        "note": "聖塔克魯茲破片損傷，兩門未用（本艦）"
+      },
+      {
+        "id": "III",
+        "axis_deg": 180,
+        "min_deg": -2
+      }
+    ],
+    "max_deg": 45,
+    "train_each_side_deg": 150,
+    "rotation_deg_s": 4,
+    "elevation_deg_s": 12,
+    "reload_elevation_deg": 5,
+    "nominal_rpm": 2,
+    "gun_spacing_in": 117,
+    "actual_safe_arcs": null,
+    "ap": "Mk 8，2,700 磅，與 BB-56 同表，見 BB56-1942.json",
+    "stowage_rounds": {
+      "I": 404,
+      "II": 525,
+      "III": 404,
+      "total": 1333
+    },
+    "night_fired": {
+      "level": "本艦",
+      "rounds": 115,
+      "salvos": 23,
+      "turret_III_only_salvos": 9
+    },
+    "blast_note": "3 號塔向艉射擊兩度造成自傷：點燃並吹落水上機，震動觸發電力故障（本艦）"
+  },
+  "secondary": {
+    "sources": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "level": "本艦",
+    "gun": "Mk 12",
+    "mount": "Mk 28 Mod 0",
+    "caliber_mm": 127,
+    "length_calibers": 38,
+    "twin_mounts": 8,
+    "guns": 16,
+    "sister_twin_mounts": 10,
+    "shield_mm": 51,
+    "elevation_limits_deg": [
+      -15,
+      85
+    ],
+    "rotation_deg_s": 25,
+    "elevation_deg_s": 15,
+    "rounds_per_gun_design": 450,
+    "train_each_side_approx_deg": 80,
+    "arcs_level": "推定（戰艦舷側炮座通則）",
+    "per_mount_limits": null
+  },
+  "aa": {
+    "sources": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "level": "推定",
+    "quad_40mm": 4,
+    "quad_1_1in": 5,
+    "guns_20mm": null,
+    "mg_50cal": null,
+    "evidence": "戰損報告記有 1.1 吋 4 號炮座、Mk 45 指揮儀與彈夾室，另有 40 mm 2 號炮座、肋位 73 右舷 40 mm 炮座（遭本艦 1、2 號塔爆風毀損）及 40 mm 指揮儀；故 1.1 吋未全拆，40 mm 已裝。",
+    "conflicts": [
+      "完工（1942-03）：1.1 吋 7 座四聯、20 mm 16、.50 8（艦級頁）；維基另稱完工即有 40 mm 四聯 7 座、20 mm 34，疑為後期配置誤植",
+      "1942-09 改裝：維基（Evans）稱拆 1.1 吋、加 40 mm 四聯 4 座與 20 mm 22；艦級頁（Garzke & Dulin）稱 1.1 吋減為 5 座、加 40 mm 四聯 4 座、拆 .50",
+      "20 mm：約 16／約 38（16＋22，推定）／34 三說",
+      ".50 機槍：艦級頁稱 9 月拆除，維基稱 11 月再裝 8 挺"
+    ],
+    "bofors": {
+      "elevation_deg": [
+        -15,
+        90
+      ],
+      "elevation_deg_s": 24,
+      "train_deg_s": 26,
+      "practical_rpm_per_barrel": [
+        80,
+        90
+      ]
+    }
+  },
+  "torpedoes": {
+    "sources": [
+      3,
+      4
+    ],
+    "level": "同級",
+    "tubes": 0,
+    "rounds": 0,
+    "range_m": null,
+    "note": "所有武裝清單均無魚雷"
+  },
+  "armor_mm": {
+    "sources": [
+      1,
+      4,
+      5,
+      8
+    ],
+    "level": "同級",
+    "belt": 310,
+    "belt_backing_sts": 22,
+    "belt_inclination_deg": 19,
+    "belt_type": "內傾式 A 級",
+    "lower_belt": [
+      310,
+      25
+    ],
+    "transverse_bulkhead": 287,
+    "transverse_bulkhead_alt": {
+      "mm": 279,
+      "source": 8
+    },
+    "weather_deck": 38,
+    "main_deck": [
+      146,
+      154
+    ],
+    "splinter_deck": 16,
+    "over_magazines": 25,
+    "barbette": {
+      "centerline": 287,
+      "sides": 439,
+      "confirmed": "戰損報告證實 3 號塔炮座 17.3 吋（439）"
+    },
+    "turret": {
+      "face": 457,
+      "face_backing_sts": 64,
+      "side": 241,
+      "rear": 305,
+      "roof": 184,
+      "roof_grade_conflict": "NavWeaps 作 A 級，艦級頁作 B 級"
+    },
+    "conning_tower": 406,
+    "outer_hull": 32
+  },
+  "subdivision": {
+    "sources": [
+      4
+    ],
+    "level": "同級",
+    "longitudinal_bulkheads": 4,
+    "belt_as_third": true,
+    "tds_depth_m": 5.46,
+    "liquid_layers": "外兩層裝液體",
+    "design_charge_kg_tnt": 317.5,
+    "exact_compartment_count": null
+  },
+  "sensors": {
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "level": "本艦",
+    "search": [
+      {
+        "type": "SG",
+        "count": 1,
+        "place": "前部上層建築",
+        "note": "第二具裝於主桅為戰後改裝"
+      },
+      {
+        "type": "SC-1",
+        "place": "前桅",
+        "note": "天線遭擊落"
+      }
+    ],
+    "main_fc": {
+      "directors": "Mk 38",
+      "count": 2,
+      "radar": "FC（Mk 3）",
+      "level": "同級",
+      "night": "僅主炮 2 號指揮儀雷達倖存"
+    },
+    "secondary_fc": {
+      "directors": "Mk 37",
+      "count_min": 3,
+      "count_inferred": 4,
+      "radar": "FD（Mk 4）"
+    },
+    "searchlights": {
+      "named": "36 吋 3 號燈",
+      "count": null
+    }
+  },
+  "aircraft": {
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "level": "本艦",
+    "catapults": 2,
+    "aircraft": 3,
+    "type": "OS2U 翠鳥",
+    "night": "3 號塔爆風點燃，兩架吹落海",
+    "conflict": "艦級資訊框作彈射器 1、機 2，疑誤"
+  },
+  "timeline": [
+    {
+      "source_time": "0000",
+      "main_clock": "23:00",
+      "event": "13.5 浬於薩沃島東南，航向 270，南達科他為縱隊第二艦，在華盛頓號之後。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0007",
+      "main_clock": "23:07",
+      "event": "於薩沃島以東約 18,000 碼發現三艦（Lundgren：0008，真方位 330°、18,300 碼）。",
+      "sources": [
+        1,
+        9
+      ]
+    },
+    {
+      "source_time": "0014",
+      "main_clock": "23:14",
+      "event": "旗艦以艦際無線電准許開火。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0016",
+      "main_clock": "23:16",
+      "event": "華盛頓號開火，南達科他約一分鐘後跟進。",
+      "sources": [
+        11
+      ]
+    },
+    {
+      "source_time": "0018",
+      "main_clock": "23:18",
+      "event": "主炮向第二艦開火，距離約 15,700 碼（Lundgren：0017 對敷波，副炮對浦波）。",
+      "sources": [
+        1,
+        9
+      ]
+    },
+    {
+      "source_time": "0024",
+      "main_clock": "23:24",
+      "event": "目標自雷達消失，轉移目標射擊五輪。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0033",
+      "main_clock": "23:33",
+      "event": "停火時，射擊震動引發連串電力故障，艦後半部逐步斷電。原因：3 號塔向艉射擊的震動使自動匯流排切換開關誤閉，第 4、2 號配電盤異相並聯，發電機斷路器接連跳脫。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0035",
+      "main_clock": "23:35",
+      "event": "南達科他以無線電問華盛頓號是否安好。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0036",
+      "main_clock": "23:36",
+      "event": "短路隔離，電力恢復，僅 5 吋 6、8 號炮座較晚修復。1、2 號塔 440 伏特電源始終未斷。轉向避開兩艘受損美驅逐艦，再取基準航向 300°。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0040",
+      "main_clock": "23:40",
+      "event": "1、2 號塔向薩沃島附近目標射擊。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0041",
+      "main_clock": "23:41",
+      "event": "SG 雷達失效至 0046（戰鬥紀要：SC 於 0041 失效，SG 於 0047 恢復，兩說不同）。",
+      "sources": [
+        1,
+        11
+      ]
+    },
+    {
+      "source_time": "0042",
+      "main_clock": "23:42",
+      "event": "3 號塔向艉射擊，爆風點燃艦艉水上機；下一輪齊射把兩架吹落海，大部分火勢熄滅。",
+      "sources": [
+        1,
+        9
+      ]
+    },
+    {
+      "source_time": "0045",
+      "main_clock": "23:45",
+      "event": "艦艉目標爆炸，主炮停火；戰損報告與戰鬥紀要認為可能是綾波。",
+      "sources": [
+        1,
+        11
+      ]
+    },
+    {
+      "source_time": "0048",
+      "main_clock": "23:48",
+      "event": "遭敵縱隊第二艦四具探照燈照射，約 30 秒後遭炮擊；第三艦接手照射。Lundgren 認為此時照射者為長良或川內，愛宕開燈在 0100。",
+      "sources": [
+        1,
+        9
+      ]
+    },
+    {
+      "source_time": "0049",
+      "main_clock": "23:49",
+      "event": "李少將問南達科他是否安好，回覆「一切似乎正常」；0054 旗艦收到。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0102",
+      "main_clock": "00:02",
+      "event": "華盛頓號以艦際無線電令其靠攏，對方確認。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0105",
+      "main_clock": "00:05",
+      "event": "敵方停止命中。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0107",
+      "main_clock": "00:07",
+      "event": "旗艦發出航向 180，未獲確認。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0108",
+      "main_clock": "00:08",
+      "event": "所有目標消失，停火，撤往會合點。",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "source_time": "0110",
+      "main_clock": "00:10",
+      "event": "全速以 235° 脫離。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0119",
+      "main_clock": "00:19",
+      "event": "李少將找不到南達科他。",
+      "sources": [
+        9
+      ]
+    },
+    {
+      "source_time": "0155",
+      "main_clock": "00:55",
+      "event": "火勢撲滅。",
+      "sources": [
+        11
+      ]
+    }
+  ],
+  "timeline_usn_sources": [
+    "英文維基：約 23:30 斷電、約 23:40 恢復；23:40 水上機起火；午夜前再度震動斷電 5 分鐘；00:05 敵停火；00:08 停火南轉；約 02:00 恢復與華盛頓號無線電聯繫",
+    "Warfare History Network：斷電 23:30–23:36；11:58 近藤發現並由愛宕開燈；00:12 李少將准許脫離",
+    "英文海戰條目：23:35 右轉避班漢號而成剪影；00:17 未通知李少將即轉離"
+  ],
+  "hits": {
+    "level": "本艦",
+    "table": [
+      {
+        "by": "戰損報告",
+        "in14": 1,
+        "in8": 18,
+        "in6": 6,
+        "in5_5": 0,
+        "in5": 1,
+        "total": "至少 26"
+      },
+      {
+        "by": "Lundgren 損傷分析",
+        "in14": 6,
+        "in8": 7,
+        "in6_5": "13–14（5、5.5、6 吋合計）",
+        "total": "26 或 27"
+      },
+      {
+        "by": "英文海戰條目（轉引 Lundgren）",
+        "in14": 6,
+        "in8": 7,
+        "in6": 8,
+        "in5_5": 4,
+        "in5": 2,
+        "total": 27
+      },
+      {
+        "by": "DANFS",
+        "total": 42
+      }
+    ],
+    "armor_box": "無一彈貫穿裝甲區。第 3、4、17、24、25、26 彈擊中裝甲未穿；第 25 彈嵌入 12.2 吋裝甲艙壁 7–8 吋。",
+    "barbette_III": "第 26 彈（14 吋）穿過艙口圍板，在 3 號塔炮座頂下約 17 吋爆炸，鑿入 1.5 吋並造成艉向 8 呎裂紋；裝甲第二甲板擋下全部破片。之後旋轉不順，但判斷仍可射擊。Lundgren 判為霧島一式徹甲彈，記為 0110。",
+    "type3": "戰損報告稱多數為徹甲彈，因延時引信長而穿出未爆。Lundgren 改判第 23 彈為 14 吋三式彈（穿過 5 吋 3、2 號指揮儀雷達天線與煙囪罩），第 2、11 彈為零式通常彈。",
+    "systems": "所有無線電發射天線及除主炮 2 號指揮儀外的全部雷達失效；SC-1 天線擊落；雷達標圖室全毀起火（第 13–15 彈）；1.1 吋 Mk 45 指揮儀中彈，1.1 吋 4 號炮座與彈夾室全毀。艦長：「SG 與 SC 皆失」。一彈命中水線下，輕微進水，傾斜約 3/4°。",
+    "morning_signal": "0951（11-15）：「已無戰力。3 號塔失效。射控嚴重受損。只剩一具雷達可用。燃油艙破損。」"
+  },
+  "casualties": [
+    {
+      "by": "海軍情報局戰鬥紀要",
+      "killed": 30,
+      "wounded": 60
+    },
+    {
+      "by": "英文海戰條目（Frank、Hammel、Lundgren）",
+      "killed": 39,
+      "wounded": 59
+    },
+    {
+      "by": "英文維基（無註）",
+      "killed": 40,
+      "wounded": 180
+    },
+    {
+      "by": "Warfare History Network",
+      "killed": "39 具遺體",
+      "wounded": null
+    }
+  ],
+  "fog_of_war": {
+    "sources": [
+      9,
+      11,
+      12,
+      13
+    ],
+    "level": "本艦",
+    "points": [
+      "南達科他在華盛頓號右舷後方，落在其雷達盲區，0045（主鐘 23:45）起僅斷續可見",
+      "李少將不知其雷達故障，以為她在更南方",
+      "李少將對大型回波（霧島）暫不開火，怕是南達科他，直到日艦照亮南達科他",
+      "戰後約 0121 華盛頓號在東南方發現「似是」南達科他的回波；約 0220 另一回波「可能是」格溫號"
+    ],
+    "game": "電力故障宜做成連鎖事件：本艦主炮向艉射擊 → 配電盤異相並聯 → 艦後半部斷電 3 分鐘、部分副炮更久、雷達失效 5 分鐘；旗艦只會在無線電回報後得知，回報內容可能是「一切似乎正常」。"
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "艦船局戰損報告 No. 57・南達科他號炮擊損傷（1942-11-14/15）",
+      "url": "https://www.ibiblio.org/hyperwar/USN/rep/WDR/U.S.S.%20SOUTH%20DAKOTA%20(BB-57),%20GUNFIRE%20DAMAGE%20-%20Battle%20of%20Guadalcanal,%20November%2014-15,%201942.pdf"
+    },
+    {
+      "id": 2,
+      "title": "海軍歷史中心・快速戰艦作戰經驗",
+      "url": "https://ibiblio.org/hyperwar/NHC/OpExpFastBBs/OpExpFastBBs.htm"
+    },
+    {
+      "id": 3,
+      "title": "英文維基・USS South Dakota (BB-57)",
+      "url": "https://en.wikipedia.org/wiki/USS_South_Dakota_(BB-57)"
+    },
+    {
+      "id": 4,
+      "title": "英文維基・南達科他級（轉引 Garzke & Dulin、Friedman）",
+      "url": "https://en.wikipedia.org/wiki/South_Dakota-class_battleship_(1939)"
+    },
+    {
+      "id": 5,
+      "title": "NavWeaps・16 吋 Mk 6",
+      "url": "https://www.navweaps.com/Weapons/WNUS_16-45_mk6.php"
+    },
+    {
+      "id": 6,
+      "title": "NavWeaps・5 吋 Mk 12",
+      "url": "https://www.navweaps.com/Weapons/WNUS_5-38_mk12.php"
+    },
+    {
+      "id": 7,
+      "title": "NavWeaps・40 mm 波佛斯",
+      "url": "https://www.navweaps.com/Weapons/WNUS_4cm-56_mk12.php"
+    },
+    {
+      "id": 8,
+      "title": "History of War・南達科他級",
+      "url": "https://www.historyofwar.org/articles/weapons_south_dakota_class_battleships2.html"
+    },
+    {
+      "id": 9,
+      "title": "Lundgren・第二夜戰艦交戰",
+      "url": "https://www.navweaps.com/index_lundgren/bbActionGuadalcanal.php"
+    },
+    {
+      "id": 10,
+      "title": "Lundgren・南達科他號損傷分析",
+      "url": "https://www.navweaps.com/index_lundgren/South_Dakota_Damage_Analysis.php"
+    },
+    {
+      "id": 11,
+      "title": "海軍情報局戰鬥紀要・瓜島海戰第三部",
+      "url": "https://www.ibiblio.org/hyperwar/USN/USN-CN-Guadalcanal/USN-CN-Guadalcanal-3.html"
+    },
+    {
+      "id": 12,
+      "title": "英文維基・Naval Battle of Guadalcanal",
+      "url": "https://en.wikipedia.org/wiki/Naval_Battle_of_Guadalcanal"
+    },
+    {
+      "id": 13,
+      "title": "Warfare History Network・瓜島戰艦夜戰",
+      "url": "https://warfarehistorynetwork.com/article/night-battleship-action-off-guadalcanal/"
+    },
+    {
+      "id": 14,
+      "title": "DANFS・南達科他號（ibiblio 轉錄）",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/dafs/BB/bb57.html"
+    },
+    {
+      "id": 15,
+      "title": "漢普頓錨地海軍博物館・戰艦之夜",
+      "url": "https://hamptonroadsnavalmuseum.blogspot.com/2019/11/november-15-1942-night-of-battleships.html"
+    }
+  ]
+}
