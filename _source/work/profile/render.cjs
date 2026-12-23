@@ -3,7 +3,7 @@ const P=require('./profiles.json')
 const box=p=>{const top=p.top||-56;return {top,h:-top+16}}
 function svg(key,o={}){const p=P[key],L=p.length_m,{top,h}=box(p),ink=o.ink||'#e6eef2'
 const tick=[0,50,100,150,200].filter(v=>v<=L)
-const how=p.kind==='manual'?'依 1941 年美軍識別手冊描繪':'依照片描繪'
+const how=p.kind==='manual'?(p.layer==='oni'?'依 1943 年美國海軍識別卡描繪':'依 1941 年美軍識別手冊描繪'):'依照片描繪'
 return `<svg viewBox="-4 ${top} ${L+8} ${h}" role="img" aria-label="${p.name}左舷側影，${how}">
 <path d="${p.path}" fill="${p.fill}" fill-rule="evenodd"/>
 <path d="M-4 0H${L+4}" stroke="#6ec8e9" stroke-width=".25"/>

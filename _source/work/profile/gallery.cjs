@@ -3,7 +3,7 @@ const fs=require('fs'),{svg,P,box}=require('./render.cjs')
 fs.mkdirSync('outputs/profiles',{recursive:true})
 for(const k of Object.keys(P)){const {top,h}=box(P[k]);const s=svg(k).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('>',`><rect x="-4" y="${top}" width="${P[k].length_m+8}" height="${h}" fill="${P[k].bg}"/>`)
 fs.writeFileSync('outputs/profiles/'+P[k].file+'.svg',s)}
-const photo=Object.keys(P).filter(k=>P[k].kind!=='manual'),man=Object.keys(P).filter(k=>P[k].kind==='manual')
+const photo=Object.keys(P).filter(k=>P[k].kind!=='manual'),man=Object.keys(P).filter(k=>P[k].kind==='manual'),fm=man.filter(k=>P[k].layer!=='oni'),oni=man.filter(k=>P[k].layer==='oni')
 // 等比例：每張圖寬度依全長占最長艦的比例
 const Lmax=Math.max(...Object.values(P).map(p=>p.length_m))
 const sec=k=>{const p=P[k],w=((p.length_m+8)/(Lmax+8)*100).toFixed(1);return `<section><h2>${p.name}　<small>全長 ${p.length_m} m${p.ships?'　名冊：'+p.ships:''}</small></h2>
@@ -22,13 +22,15 @@ const html=`<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=v
 <small>艦艇資料庫　／　外型</small><h1>艦艇側影集</h1>
 <p>左舷側影，以公尺為單位，水平與垂直同比例；每張圖的寬度依全長縮放，各艦可直接比較大小與上層建築配置。分兩層：</p>
 <ul><li><b>照片描繪</b>：依該艦照片描出的實際外型。照片多非正橫拍攝，高度誤差估計 ±15%。</li>
+<li><b>1943 年美國海軍識別卡</b>：海軍情報局 ONI 54-R（美艦）與 ONI 41-42（日艦）的單艦卡，附高度與長度刻度，比 1941 年手冊精細。補上手冊沒有的南達科他、亞特蘭大、佛萊契爾、馬漢與秋月型。秋月型被美方稱為照月級，全長估為 405 呎（實際約 440 呎）。</li>
 <li><b>1941 年美軍識別手冊</b>：美國陸軍部 FM 30-58（日艦）與 FM 30-50（美艦）的側影圖，屬美國政府出版品。描繪的是美方開戰前<em>認為</em>的外型，同型艦合用一張，部分過時或有誤（例如把陽炎型併入朝潮型、把班漢級併入格里德利級）。可作遊戲中「瞭望員腦中的識別圖」，與照片層對照即是戰爭迷霧。</li></ul>
 <p>細部機銃與天線不在輪廓內。遊戲中可作為外型辨識、目視輪廓與遮蔽判讀的依據，不能當作肋位或裝甲位置資料。</p>
 <h2>名冊對照　<small>${have} / ${csv.length} 艘已有側影</small></h2>
-<div class="t"><table><tr><th>艦名</th><th>識別</th><th>海軍</th><th>艦級</th><th>照片描繪</th><th>1941 識別手冊</th></tr>${tr}</table></div>
+<div class="t"><table><tr><th>艦名</th><th>識別</th><th>海軍</th><th>艦級</th><th>照片描繪</th><th>美軍識別圖</th></tr>${tr}</table></div>
 <h1 style="font-size:28px;margin-top:40px">照片描繪</h1>${photo.map(sec).join('')}
-<h1 style="font-size:28px;margin-top:40px">1941 年美軍識別手冊</h1>${man.map(sec).join('')}
-<h2>待收集</h2><p>手冊沒有的艦級：南達科他級、亞特蘭大級、佛萊契爾級、秋月型（1941 年尚未服役或未公開），以及馬漢級（FM 30-50 只有照片）。下一步查 ONI 222-US（美艦）與 ONI 41-42（日艦，1942–43 年版）。照片描繪的優先順序與艦艇研究相同：南達科他、愛宕、高雄，每艘須記錄照片來源、拍攝年代與描繪方法。</p>
+<h1 style="font-size:28px;margin-top:40px">1943 年美國海軍識別卡</h1>${oni.map(sec).join('')}
+<h1 style="font-size:28px;margin-top:40px">1941 年美軍識別手冊</h1>${fm.map(sec).join('')}
+<h2>待收集</h2><p>名冊每艘都已有美軍識別圖。照片描繪的優先順序與艦艇研究相同：南達科他、愛宕、高雄，每艘須記錄照片來源、拍攝年代與描繪方法。1943 年識別卡也有 1941 年手冊各艦級的新版，可再比對美方認知的變化。</p>
 <p><a href="Guadalcanal-roster.csv">參戰艦艇名冊 CSV</a></p></html>`
 fs.writeFileSync('outputs/profiles.html',html)
 console.log('profiles',Object.keys(P).length,'roster',have+'/'+csv.length)

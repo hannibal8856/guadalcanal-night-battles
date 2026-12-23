@@ -1,6 +1,6 @@
 # 瓜達康納爾海戰｜專案交接
 
-交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島與南達科他初稿完成，新增艦艇側影集（照片描繪 2 艘＋1941 年美軍識別手冊 15 個艦級，名冊 33/41 艘已有側影）。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
+交接日期 2026-12-23，同日更新：BB-56 補充二稿、霧島與南達科他初稿完成，新增艦艇側影集（照片描繪 2 艘＋1943 年美國海軍識別卡 5 級＋1941 年美軍識別手冊 15 級，名冊 41/41 艘均有側影）。工作仍在史料研究階段。請先讀本文件，再依使用者下一次指示繼續。
 
 ## 成果入口
 
@@ -12,7 +12,7 @@
 - [華盛頓號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB56-1942.html) · [BB-56 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB56-1942.json) · [參戰艦艇 CSV](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Guadalcanal-roster.csv)
 - [霧島互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/Kirishima-1942.html) · [霧島 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/Kirishima-1942.json)　1942 年 11 月配置，含四塔射界、兩夜彈種與第二夜損傷各說並列。
 - [南達科他號互動艦艇檔案](https://hannibal8856.github.io/guadalcanal-night-battles/research/BB57-1942.html) · [BB-57 JSON](https://github.com/hannibal8856/guadalcanal-night-battles/blob/main/research/BB57-1942.json)　含電力故障成因、原文時間與主鐘對照、損傷各說、旗艦所知。
-- [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　公尺比例側影，分兩層：照片描繪（華盛頓號、霧島）與 1941 年美軍識別手冊（FM 30-58 日艦 9 級、FM 30-50 美艦 6 級），附名冊對照表，可下載 SVG。
+- [艦艇側影集](https://hannibal8856.github.io/guadalcanal-night-battles/research/profiles.html)　公尺比例側影，分三層：照片描繪（華盛頓號、霧島）、1943 年美國海軍識別卡（ONI 54-R／ONI 41-42 5 級）與 1941 年美軍識別手冊（FM 30-58 日艦 9 級、FM 30-50 美艦 6 級），附名冊對照表，可下載 SVG。
 
 ## 已完成與限制
 
@@ -27,7 +27,7 @@
 - 南達科他仍缺：試航速度、主機艙與軸系、舵數、戰術直徑、旗艦編制、Mk 37 與探照燈數、20 mm 與 .50 確數、分段發射數、外型側影。
 - 側影：華盛頓號在天空背景下自動分割；霧島背景為山景，山脊以下依放大網格人工判讀。照片非正橫拍攝，高度誤差約 ±15%；照片年代與 1942 年 11 月配置可能不同。原始照片為使用者提供的截圖，未放入儲存庫；描繪程式在 _source/work/profile，成果資料為 profiles.json。
 - 識別手冊層：FM 30-58（1941-12-29）與 FM 30-50（1941-10-11）為美國政府出版品，PDF 在 hyperwar。頁圖以 Poppler `pdftoppm -r 200 -gray` 輸出後由 profile/fm.cjs 自動描繪（fmtrace.cjs 直立頁、benson.cjs 橫向網紋頁），結果已寫入 profiles.json，平常重建不需頁圖。手冊圖是美方開戰前認知的外型：陽炎型併入朝潮型、班漢級併入格里德利級、比叡註記為練習艦；可作遊戲中瞭望員的識別圖，與照片層對照。手冊未列全長的美艦以常用全長換算（推定）。
-- 側影仍缺 8 艘：南達科他、亞特蘭大、朱諾、佛萊契爾、奧班農（1941 年手冊尚無）、庫欣、普雷斯頓（FM 30-50 馬漢級只有照片）、照月（秋月型）。下一步查 ONI 222-US 與 ONI 41-42（1942–43 年版；東卡羅來納大學有掃描）。NHHC 的南達科他照片只有 1942 年 7 月俯視空拍與 1943 年 8 月改裝後斜拍，不宜描正側影；NHHC 日艦照片零散且多為戰前。
+- 1943 年識別卡層：東卡羅來納大學數位典藏的《Recognition Pictorial Manual of Naval Vessels》（https://digital.lib.ecu.edu/11462，1943-06，584 頁，收 ONI 54-R 美艦卡與 ONI 41-42 日艦卡）。補上南達科他（掃描第 39 頁）、亞特蘭大（111）、佛萊契爾（121）、馬漢（139）、秋月型（395，美方稱照月級，估全長 405 呎，實際約 440 呎）。該站擋自動下載；分塊是在瀏覽器以 IIIF 原解析度 1:1 顯示後截圖，存於本機 photos-review/oni-tiles（未入庫，檔名含頁碼與座標）。profile/oni.cjs 讀分塊重建（需 npm i jpeg-js），onitrace.cjs 負責拼接、清除高度線（掃描微傾，實線分 200 px 直條偵測；點線依位置清除）、填網點與內部孔洞。佛萊契爾、馬漢高度依卡上桅高校正。南達科他艦艇頁已改用此側影（同級識別圖）。同一本手冊也有 1941 手冊各級的 1943 年版，可再比對。
 - 霧島仍缺：垂線間長、戰術直徑、鍋爐室與主機室數、軸系、主炮飛行時間、1942 年 11 月 25 mm 與 13.2 mm 確數、探照燈數與口徑、指揮所配置。研究時 Navypedia 回應錯誤，未採用其數字。
 
 ## 續作順序

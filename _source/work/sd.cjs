@@ -1,6 +1,6 @@
 // 南達科他號 BB-57 1942 年 11 月艦艇檔案產生器。輸出 outputs/BB57-1942.json 與 .html。
 // 層級：本艦、同級、推定。時間：原文時間保留；戰損報告、Lundgren、海軍情報局戰鬥紀要比本專案主鐘快 1 小時。
-const fs=require('fs')
+const fs=require('fs'),prof=require('./profile/render.cjs')
 const src=[
 ['艦船局戰損報告 No. 57・南達科他號炮擊損傷（1942-11-14/15）','https://www.ibiblio.org/hyperwar/USN/rep/WDR/U.S.S.%20SOUTH%20DAKOTA%20(BB-57),%20GUNFIRE%20DAMAGE%20-%20Battle%20of%20Guadalcanal,%20November%2014-15,%201942.pdf'],
 ['海軍歷史中心・快速戰艦作戰經驗','https://ibiblio.org/hyperwar/NHC/OpExpFastBBs/OpExpFastBBs.htm'],
@@ -97,7 +97,8 @@ let html=`<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=vie
 <nav><a href="#pre">戰前狀態</a><a href="#battery">射界</a><a href="#shell">火炮</a><a href="#armor">防護</a><a href="#power">動力與電力</a><a href="#sense">觀測</a><a href="#timeline">當晚經過</a><a href="#damage">損傷</a><a href="#fog">戰爭迷霧</a><a href="#src">史源</a></nav>
 <p>南達科他級（1939）首艦 · BB-57 · 以艦隊旗艦規格建造。當晚為華盛頓號之後的縱隊第二艦，艦長蓋奇上校。標籤：${tag('本艦')} 南達科他本身紀錄、${tag('同級')} 南達科他級資料、${tag('推定')} 研究推論。</p>
 <article>全長 <b>207.4 m</b>　寬 <b>32.97 m</b>　設計標準排水量 <b>35,000 t</b>　主炮 <b>9 × 406 mm</b>　副炮 <b>8 座雙聯 127 mm</b> ${tag('本艦')}<br>比華盛頓號短約 15 m，主裝甲帶改為內傾式，旗艦規格多一層司令塔、少兩座副炮。吃水與排水量各來源差異大，並列於 JSON。${ref(1,3,4)}</article>
-<p>外型側影尚未收集，見 <a href="profiles.html">艦艇側影集</a>。</p>
+<article>${prof.svg('ONI-SouthDakota')}
+側影依 1943 年美國海軍識別卡 ONI 54-R（第 33 號，南達科他級）描繪，卡上附高度與長度刻度；網點填實、高度線清除後追蹤輪廓。這是同級識別圖 ${tag('同級')}，不是本艦照片：NHHC 只有 1942 年 7 月俯視空拍與 1943 年改裝後斜拍。完整方法見 <a href="profiles.html">艦艇側影集</a>。</article>
 <h2 id="pre">01　戰前狀態</h2>
 <ul>${d.pre_battle.events.map(e=>'<li>'+e+'</li>').join('')}</ul>
 <p>結果：當晚 2 號塔只有一門炮可用，主炮名義 9 門、實際 7 門 ${tag('本艦')}。${ref(2,3,5)}</p>
